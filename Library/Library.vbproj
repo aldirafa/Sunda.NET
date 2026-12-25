@@ -3,11 +3,22 @@
   <PropertyGroup>
     <RootNamespace>SundaNET</RootNamespace>
     <TargetFramework>net11.0</TargetFramework>
+    <Copyright>© 2026 Aldian Hudaya</Copyright>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
   </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="UndakUsuk\undak-usuk.csv" LogicalName="undak-usuk.csv" />
+  </ItemGroup>
 
   <!-- The dictionaries stay separate files next to the assembly: their licences differ from the code's. -->
   <ItemGroup>
     <None Update="Dictionary\Data\*.json" Link="Data\Kamus\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\LICENSE-DATA.md" Link="Data\Kamus\LICENSE-DATA.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

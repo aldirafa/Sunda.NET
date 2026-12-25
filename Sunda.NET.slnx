@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Library/Library.vbproj" />
   <Project Path="Tests/Tests.vbproj" />
+  <Project Path="Tools/CekDukungan/CekDukungan.vbproj" />
   <Project Path="Tools/IsiAksara/IsiAksara.vbproj" />
 </Solution>

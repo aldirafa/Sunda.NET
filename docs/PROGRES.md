@@ -10,11 +10,11 @@ Terakhir diperbarui: 25 Desember 2026
 - [x] Bersihkan `sundanese.csv`: 477 entri, 993 pasangan
 - [x] Bersihkan Kaikki: 2.613 entri
 - [x] Tebak é untuk 141 padanan NusaX (132 kata) di `Tools/DataPrep/koreksi_ejaan.csv`
-- [x] Konfirmasi tebakan é ke penutur: semua kecuali 2 kata
-- [ ] Sisa 2 kata `ragu`: *nembo* dan *reres*
+- [x] Konfirmasi tebakan é ke penutur
 - [x] *ngéwa* dan turunannya memakai é, dikonfirmasi penutur
 - [x] Isi aksara 822 entri Wiktionary memakai konverter; 10 sengaja kosong
-- [ ] Pastikan e di 72 entri Wiktionary bertanda `é-belum-dicek`
+- [x] Koreksi penutur untuk e di Wiktionary (`Tools/DataPrep/koreksi_wiktionary.csv`)
+- [ ] Pastikan e di *panglelekan*, *wera*, dan *tenggek*
 
 ## 2. Konverter aksara
 
@@ -28,11 +28,21 @@ Terakhir diperbarui: 25 Desember 2026
 - [x] Sunda ↔ Indonesia: `SundaIndoDictionary`
 - [x] Sunda ↔ Inggris: `SundaEnglishDictionary`
 
-## 4–7
+## 4. Cek dukungan aksara
 
-- [ ] Cek dukungan aksara
-- [ ] Tata bahasa, undak-usuk, serapan
-- [ ] Latihan aksara
+- [x] Windows: DirectWrite dan GDI
+- [x] macOS (Core Text) dan Linux (fontconfig) ditulis
+- [x] Jalankan `Tools/CekDukungan` di Mac
+- [ ] Jalankan tesnya di Mac
+- [ ] Coba di Linux
+
+## 5–7
+
+- [x] Tabel undak-usuk, 92 arti
+- [x] Tabel undak-usuk dicek penutur
+- [ ] Penjelasan undak-usuk, tata bahasa, dan serapan
+- [x] Latihan aksara
+- [x] Kalimat latihan dari templat dicek penutur
 - [ ] Aplikasi
 
 ## Fondasi
@@ -40,9 +50,20 @@ Terakhir diperbarui: 25 Desember 2026
 - [x] `RootNamespace` jadi `SundaNET`
 - [x] `.gitignore`, termasuk semua PDF
 - [x] `git init` dan commit pertama
-- [ ] File lisensi kode dan data
+- [x] File lisensi kode dan data
+- [ ] Izin tertulis Balai Bahasa, sebelum repo dipublikasikan
 
 ## Catatan
+
+**25 Des 2026, macOS.** Di Mac pemilik project (macOS 27.3, Arm64) hasilnya `Supported`: Core Text memakai Noto Sans Sundanese untuk font sistem.
+
+**25 Des 2026, aplikasi lain.** Dites di PC pengembang dengan font utama Segoe UI:
+
+- Qt 6.11 menampilkan kotak-kotak di ketiga pilihan mesin fontnya (bawaan, GDI, DirectWrite), walaupun DirectWrite sendiri bisa. Telegram memakai Qt, tapi aplikasinya sendiri belum dites.
+- Edge menampilkan aksaranya. Discord memakai Electron, yang mesinnya sama (Chromium), tapi aplikasinya sendiri belum dites.
+- Semuanya tampil kalau font Sunda dipilih langsung.
+
+**25 Des 2026, cek dukungan.** Di PC pengembang (Windows 11, Segoe UI) hasilnya `PartlySupported`: DirectWrite memakai Sans Serif Collection, GDI kotak-kotak. Tampilan asli di Edge dan WinForms sudah dibandingkan dan cocok.
 
 **25 Des 2026, API kamus.** Setiap lema dan padanan di 15.635 entri dites bisa ditemukan lewat teksnya sendiri.
 
@@ -60,7 +81,7 @@ Terakhir diperbarui: 25 Desember 2026
 **25 Des 2026, data sisa.** CSV dan Kaikki selesai dirapikan dengan `Tools/DataPrep/bersihkan_sumber.py`.
 
 - Semua pasangan CSV dan semua teks arti Kaikki masih utuh setelah dirapikan. Yang dibuang hanya 2 pasangan dobel dan 1 makna kosong di *lawé*, beserta contoh kalimatnya.
-- é di NusaX dipulihkan dari kamus lain: 178 padanan dapat ejaan, 141 sisanya ditebak Claude. Tebakan itu sudah dicek penutur, tersisa 2 kata ragu. Diuji pada kata ber-é di Wiktionary, tebakannya cocok 117 dari 123.
+- é di NusaX dipulihkan dari kamus lain: 178 padanan dapat ejaan, 141 sisanya ditebak Claude. Tebakan itu sudah dicek penutur semua. Diuji pada kata ber-é di Wiktionary, tebakannya cocok 117 dari 123.
 - Dari ejaan aksara Wiktionary, 842 dibuang karena tidak terbaca balik jadi lemanya. Gantinya dibuat `Tools/IsiAksara`.
 
 **25 Des 2026.** Dua kamus PDF selesai diekstrak.

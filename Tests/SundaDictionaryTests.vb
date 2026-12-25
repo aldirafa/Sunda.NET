@@ -148,7 +148,7 @@ Public Class SundaDictionaryTests
         Dim mega = English.SearchSundanese("mega")(0).Entry
         Assert.AreEqual("mega", mega.Headword)
         Assert.IsEmpty(mega.Aksara)
-        Assert.HasCount(10, English.Entries.Where(Function(e) e.Aksara.Count = 0))
+        Assert.HasCount(8, English.Entries.Where(Function(e) e.Aksara.Count = 0))
     End Sub
 
     <TestMethod>

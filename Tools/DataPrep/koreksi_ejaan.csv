@@ -1,6 +1,4 @@
 ﻿kata,ejaan,status,arti,catatan
-nembo,nempo,ragu,lihat,penutur menduga maksudnya nempo; sumber menulis nembo
-reres,reres,ragu,selesai,"penutur: ""reres keknya"""
 ancem,ancem,benar,ancam,dikonfirmasi penutur
 anceman,anceman,benar,ancaman,dikonfirmasi penutur
 bagedur,bagedur,benar,kotor,dikonfirmasi penutur
@@ -80,6 +78,7 @@ merenahna,merenahna,benar,kenyamanan,dikonfirmasi penutur
 mewek,méwék,benar,tangis,dikonfirmasi penutur
 nanggep,nanggep,benar,tangkap,dikonfirmasi penutur
 nekat,nékat,benar,nekat,dikonfirmasi penutur
+nembo,nempo,benar,lihat,dikonfirmasi penutur; sumber menulis nembo
 nenggeul,nenggeul,benar,pukul,dikonfirmasi penutur
 ngabedo,ngabedo,benar,membatalkan,dikonfirmasi penutur
 ngabenci,ngabenci,benar,membenci,dikonfirmasi penutur
@@ -119,6 +118,7 @@ punten,punten,benar,maaf,dikonfirmasi penutur
 rangkeng,rangkéng,benar,tegang,dikonfirmasi penutur
 rela,réla,benar,rela,dikonfirmasi penutur
 rempak,rempak,benar,langgar,dikonfirmasi penutur
+reres,rérés,benar,selesai,"dikonfirmasi penutur; reres kata lain, artinya benar"
 sebat,sebat,benar,sebut,dikonfirmasi penutur
 segeun,segen,benar,segan,dikonfirmasi penutur; sumber menulis segeun
 selisih,selisih,benar,konflik,dikonfirmasi penutur

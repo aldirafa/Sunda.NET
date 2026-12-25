@@ -21,6 +21,7 @@ Status pengerjaan ada di [PROGRES.md](PROGRES.md).
 | `Library` (namespace `SundaNET`) | `Aksara`, `Kamus`, `Gramatika`, `UndakUsuk`, `Serapan` |
 | `Tools/DataPrep` | Skrip pengolah data, tidak ikut dirilis |
 | `Tools/IsiAksara` | Pengisi aksara yang kosong di data Wiktionary, tidak ikut dirilis |
+| `Tools/CekDukungan` | Pencetak hasil cek dukungan, tidak ikut dirilis |
 | `Tests` | Tes MSTest |
 | Aplikasi | Belum dibuat |
 
@@ -68,31 +69,48 @@ Ejaan lebih dari satu muncul di tiga keadaan:
 
 Selain itu ejaannya satu. Modul RBD 2025 melarang pamaéh menggantikan sisipan, jadi *putra* tidak boleh ditulis ᮕᮥᮒ᮪ᮛ.
 
+### Latihan aksara
+
+```vb
+Dim latihan As New AksaraPractice()
+Dim soal = latihan.CreateWordQuestion(QuestionKind.WriteAksara)
+Console.WriteLine($"{soal.Prompt} ({soal.Meaning})")
+Dim hasil = soal.Check(jawaban)   ' hasil.IsCorrect, hasil.CorrectAnswer, hasil.MissedWords
+```
+
+- Lima jenis soal: tulis aksara, tulis Latin, pilihan ganda dua arah, dan benar/salah.
+- Kata yang é-nya belum pasti tidak dipakai supaya tidak mengajarkan ejaan salah. Kata kasar dan jorok juga tidak.
+- Kalimat diambil dari contoh Wiktionary dan templat buatan sendiri (`SentenceTemplates.vb`).
+
+### Undak-usuk
+
+`UndakUsukDictionary` membaca `Library/UndakUsuk/undak-usuk.csv`, tabel yang ditulis sendiri untuk project ini. Tingkatnya empat: kasar, loma, lemes keur sorangan, dan lemes keur batur. Pembedaan lemes itu tidak ada di data kamus. Semua barisnya sudah dicek penutur; baris baru diisi `ya` di kolom `dicek` setelah diperiksa.
+
 ### Cek dukungan aksara
 
 Yang dicek: apakah teks Sunda tetap tampil di UI yang memakai **font sistem**, bukan sekadar apakah ada font Sunda yang terpasang. Font sistem biasanya tidak punya glyph Sunda, jadi yang menentukan adalah *font fallback*, yaitu font pengganti yang dipilih OS atau aplikasi.
 
-Hasil yang direncanakan:
+`SundaSupportCheck.Check()` mengembalikan salah satu dari:
 
 | Hasil | Arti |
 |---|---|
-| Tampil langsung | Font sistem atau fallback-nya punya glyph Sunda |
-| Perlu font khusus | Font Sunda terpasang, tapi fallback tidak memilihnya |
-| Kotak-kotak | Tidak ada font Sunda sama sekali |
+| `Supported` | Tampil langsung |
+| `PartlySupported` | Tampil di sebagian mesin teks, kotak-kotak di yang lain |
+| `NeedsExplicitFont` | Font Sunda terpasang, tapi aplikasi harus memilihnya sendiri |
+| `NotSupported` | Kotak-kotak, tidak ada font Sunda |
+| `Unknown` | OS ini belum bisa dicek |
 
-Calon API per OS, belum diuji: DirectWrite dan GDI di Windows, Core Text di macOS, fontconfig di Linux. GDI dan DirectWrite dicek terpisah karena hasilnya bisa beda di PC yang sama.
+Di Windows ada dua mesin teks yang dicek terpisah:
 
-Batasnya: beberapa aplikasi memilih font pengganti sendiri. Library bisa menjawab untuk OS dan aplikasi pemakainya, tapi tidak bisa menjamin Telegram atau Discord ikut tampil.
+- **DirectWrite** (aplikasi modern, Edge): ditanya langsung font apa yang akan dipakai.
+- **GDI** (WinForms, aplikasi lama): tidak bisa ditanya, jadi hurufnya digambar lalu dibandingkan. Huruf yang tidak ada gambarnya sama semua.
+
+Di macOS yang ditanya Core Text, di Linux fontconfig. Yang macOS sudah dicoba di Mac asli, yang Linux belum. `Tools/CekDukungan` mencetak hasilnya untuk dicoba di komputer lain.
+
+Batasnya: beberapa aplikasi memilih font pengganti sendiri. Di PC pengembang, WPF dan Qt menampilkan kotak walaupun DirectWrite tidak. Aplikasi WPF, WinForms, dan Qt sebaiknya memakai salah satu `InstalledFonts` atau menyertakan font sendiri.
 
 ## Lisensi
 
-| Bagian | Sumber | Ketentuan |
-|---|---|---|
-| Kode | Konverter acuan GPL-3.0 | GPL-3.0 |
-| `sundanese.csv` | NusaX | CC BY-SA |
-| Kaikki JSONL | Wiktionary | CC BY-SA |
-| Dua kamus Balai Bahasa | Izin langsung | Lihat di bawah |
+Kode: GPL-3.0-or-later, mengikuti konverter acuannya ([LICENSE](../LICENSE)). Data punya ketentuan sendiri per sumber ([LICENSE-DATA.md](../LICENSE-DATA.md)).
 
-Izin Balai Bahasa, menurut pemilik project: karya turunan yang ditulis sendiri boleh komersial, salinan mentah tidak boleh dijual, dan PDF tidak boleh disebarkan.
-
-JSON hasil ekstraksi isinya hampir sama dengan buku, jadi **diperlakukan sebagai salinan mentah: tidak untuk dijual**. Karena itu data ini tidak boleh dicampur ke file CC BY-SA atau dianggap ikut GPL. Sebelum rilis perlu file lisensi data tersendiri, dan sebaiknya izinnya ada secara tertulis.
+Sebelum repo dipublikasikan, izin Balai Bahasa sebaiknya ada secara tertulis, terutama untuk menyebarkan JSON hasil ekstraksinya.

@@ -29,7 +29,7 @@ Namespace Kamus
             "nusax-indonesia-sunda.json", DictionaryLanguage.Indonesian, DictionaryLanguage.Sundanese)
 
         Public Shared ReadOnly Property Wiktionary As New DictionarySource(
-            "Wiktionary", "CC BY-SA",
+            "Wiktionary", "CC BY-SA 4.0",
             "https://kaikki.org/dictionary/Sundanese/index.html",
             "wiktionary-sunda-inggris.json", DictionaryLanguage.Sundanese, DictionaryLanguage.English)
 

@@ -7,7 +7,7 @@
 | `nusax-indonesia-sunda.json` | [NusaX](https://github.com/IndoNLP/nusax/blob/main/datasets/lexicon/sundanese.csv) | Indonesia → Sunda | 477 |
 | `wiktionary-sunda-inggris.json` | Wiktionary lewat [Kaikki](https://kaikki.org/dictionary/Sundanese/index.html) | Sunda → Inggris | 2.613 |
 
-Dua kamus Balai Bahasa tidak untuk dijual; NusaX dan Wiktionary berlisensi CC BY-SA. Ketentuannya ada di [RENCANA.md](../../../docs/RENCANA.md#lisensi). Kolom Cerbon sengaja tidak diambil.
+Dua kamus Balai Bahasa tidak untuk dijual; NusaX dan Wiktionary berlisensi CC BY-SA. Ketentuannya ada di [LICENSE-DATA.md](../../../LICENSE-DATA.md). Kolom Cerbon sengaja tidak diambil.
 
 ## Bentuk entri
 
@@ -43,7 +43,7 @@ Sumbernya tidak menulis é. `text` adalah ejaan asli, `spelling` ejaan yang suda
 
 ### Khusus Wiktionary
 
-- `aksara` dari Wiktionary hanya disimpan kalau terbaca balik jadi lemanya. Kalau ada `aksaraGenerated`, aksaranya hasil konverter. Aksara dibiarkan kosong kalau é di lemanya diduga hilang, misalnya *mega* (seharusnya *méga*). Label sumbernya `cohag` disimpan sebagai `kasar`.
+- `aksara` dari Wiktionary hanya disimpan kalau terbaca balik jadi lemanya. Kalau ada `aksaraGenerated`, aksaranya hasil konverter. Koreksi penutur untuk ejaan, bentuk lain, dan labelnya ada di `Tools/DataPrep/koreksi_wiktionary.csv`. Aksara dibiarkan kosong kalau é di lemanya diduga hilang, misalnya *mega* (seharusnya *méga*). Label sumbernya `cohag` disimpan sebagai `kasar`.
 - `posDetail` adalah kelas kata asli kalau `pos` terlalu umum atau kosong.
 - `spelling` ada kalau lemanya memakai ejaan lama atau é-nya hanya terlihat di aksara. `spellingCandidate` adalah usulan dari kamus lain, belum dipastikan.
 - Arti dipisah di titik koma, dan di koma kalau semua bagiannya pendek. `group` adalah arti umum yang menaungi beberapa makna.

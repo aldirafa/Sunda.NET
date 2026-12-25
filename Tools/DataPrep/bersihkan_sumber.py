@@ -285,18 +285,39 @@ def correct_book(path, confirmed, stats):
     write(path, entries)
 
 
+def correct_wiktionary(entries, corrections):
+    """Terapkan koreksi_wiktionary.csv: ejaan, bentuk lain, kelas kata, dan label dari penutur."""
+    unused = set(corrections)
+    for e in entries:
+        c = corrections.get(e['headword'])
+        if not c: continue
+        unused.discard(e['headword'])
+        if c['ejaan'] != e['headword']: e['spelling'] = c['ejaan']
+        if c['bentuk_lain']: e['forms'] = list(dict.fromkeys(e.get('forms', []) + c['bentuk_lain'].split('; ')))
+        if c['kelas']: e['pos'] = c['kelas']; e.pop('posDetail', None)
+        if c['label']:
+            for s in e['senses']: s['labels'] = list(dict.fromkeys(s.get('labels', []) + [c['label']]))
+    if unused: raise ValueError(f'tidak ada di Wiktionary: {unused}')
+
+
+def read_corrections(name):
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), name), encoding='utf-8-sig') as f:
+        return {r['kata']: r for r in csv.DictReader(f)}
+
+
 def main(folder):
     data, stats = os.path.join(folder, 'Data'), collections.Counter()
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'koreksi_ejaan.csv'), encoding='utf-8-sig') as f:
-        manual = {r['kata']: (r['ejaan'], r['status']) for r in csv.DictReader(f)}
+    manual = {k: (r['ejaan'], r['status']) for k, r in read_corrections('koreksi_ejaan.csv').items()}
+    wkt_corrections = read_corrections('koreksi_wiktionary.csv')
     confirmed = {k: v for k, (v, status) in manual.items() if status == 'benar'}
     wkt = kaikki(os.path.join(folder, 'kaikki.org-dictionary-Sundanese.jsonl'), stats)
+    correct_wiktionary(wkt, wkt_corrections)
     spelling = learn_all(data, wkt)
     for old, new in confirmed.items():             # penutur menang atas kamus
         if fold(new) == old: spelling.learn(new, 1000)
     correct_book(os.path.join(data, 'kamus-indonesia-sunda.json'), confirmed, stats)
     for e in wkt:                                  # lema tanpa é yang di kamus lain ditulis é
-        if any('refersTo' in s for s in e['senses']): continue
+        if any('refersTo' in s for s in e['senses']) or e['headword'] in wkt_corrections: continue
         if 'é' not in e['headword'] and 'spelling' not in e and AMBIGUOUS_E.search(e['headword']):
             new, states = spelling.text(e['headword'].lower())
             if states == {'pasti'} and 'é' in new:
@@ -304,6 +325,7 @@ def main(folder):
                 e['review'] = sorted({*e.get('review', []), 'é-beda-dengan-kamus-lain'})
     for e in wkt:                                  # aksaranya akan diisi IsiAksara; e polosnya sudah pasti?
         word = e.get('spelling', e['headword']).lower()
+        if wkt_corrections.get(e['headword'], {}).get('status') == 'benar': continue
         if 'aksara' in e or 'spellingCandidate' in e or not AMBIGUOUS_E.search(word): continue
         if any(fold(r) == word for s in e['senses'] for r in s.get('refersTo', [])): continue
         new, states = spelling.text(word)
