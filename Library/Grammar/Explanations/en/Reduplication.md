@@ -1,4 +1,4 @@
-# Reduplication (kecap rajekan)
+# Reduplication (kecap rajékan)
 
 | Kind | How | Example |
 |---|---|---|

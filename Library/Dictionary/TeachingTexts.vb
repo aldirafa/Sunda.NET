@@ -55,7 +55,7 @@ Namespace Kamus
                 Dim isCrude = sense.Register = "kasar" OrElse sense.Labels.Any(AddressOf CrudeLabels.Contains)
                 If entry.Source.HeadwordLanguage = DictionaryLanguage.Sundanese Then
                     Dim meaning = String.Join(", ", sense.Terms.Take(3).Select(Function(t) t.DisplayText))
-                    Yield (New TeachingText(entry.DisplayText, If(meaning = "", Nothing, meaning), entry.Source.TermLanguage, entry.Source, partOfSpeech),
+                    Yield (New TeachingText(entry.DisplayText, If(meaning = "", Nothing, meaning), entry.Source.TermLanguage, entry.Source, partOfSpeech, entry.Etymology),
                            isReliable, isCrude)
                 Else
                     For Each term In sense.Terms
@@ -103,12 +103,13 @@ Namespace Kamus
     Friend NotInheritable Class TeachingText
 
         Public Sub New(latin As String, meaning As String, meaningLanguage As DictionaryLanguage, source As DictionarySource,
-                       Optional partOfSpeech As String = Nothing)
+                       Optional partOfSpeech As String = Nothing, Optional etymology As String = Nothing)
             Me.Latin = latin
             Me.Meaning = meaning
             Me.MeaningLanguage = meaningLanguage
             Me.Source = source
             Me.PartOfSpeech = partOfSpeech
+            Me.Etymology = etymology
         End Sub
 
         Public ReadOnly Property Latin As String
@@ -118,6 +119,9 @@ Namespace Kamus
 
         ''' <summary>As in <see cref="DictionaryEntry.PartOfSpeech"/>, or Nothing when unknown.</summary>
         Public ReadOnly Property PartOfSpeech As String
+
+        ''' <summary>As in <see cref="DictionaryEntry.Etymology"/>, or Nothing when unknown.</summary>
+        Public ReadOnly Property Etymology As String
 
     End Class
 

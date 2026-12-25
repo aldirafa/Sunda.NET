@@ -1,4 +1,4 @@
-# Kata ulang (kecap rajekan)
+# Kata ulang (kecap rajékan)
 
 | Jenis | Cara | Contoh |
 |---|---|---|

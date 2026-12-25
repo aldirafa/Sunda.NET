@@ -29,6 +29,7 @@ Affixes go before, inside, after, or around a word. The nasal sound of active ve
 |---|---|---|
 | *pang-...-keun* | asks a favour | *pangmeulikeun* (please buy it for me) |
 | *mang-...-keun* | to do for someone else | *mangmeulikeun* (to buy for someone) |
+| *nga-...-an* | to become more | *ngagedéan* (to get bigger) |
 | *pang-...-na* | most | *panggedéna* (the biggest) |
 | *pa-...-an* | place | *pasaréan* (bed) |
 

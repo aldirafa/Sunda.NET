@@ -14,6 +14,10 @@ Adjectives describe nouns and follow them: *imah alus* (a nice house). They can 
 
 *Batan* or *tibatan* means "than".
 
+## Becoming more
+
+*nga-...-an* means "to become more": *ngagedéan* (to get bigger).
+
 ## The suffix -eun
 
 For what a third person feels, an adjective can take *-eun*: *Manéhna capéeun* (he or she is tired). It is not used for yourself: *Kuring capé* (I am tired).

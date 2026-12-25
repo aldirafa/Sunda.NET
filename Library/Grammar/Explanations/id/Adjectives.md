@@ -14,6 +14,10 @@ Kata sifat menerangkan benda dan ditaruh di belakangnya: *imah alus* (rumah bagu
 
 Pembandingnya memakai *batan* atau *tibatan* (daripada).
 
+## Menjadi lebih
+
+*nga-...-an* berarti "menjadi lebih": *ngagedéan* (menjadi lebih besar).
+
 ## Akhiran -eun
 
 Untuk rasa atau keadaan orang ketiga, kata sifat bisa mendapat *-eun*: *Manéhna capéeun* (dia capek). Akhiran ini tidak dipakai untuk diri sendiri: *Kuring capé* (aku capek).

@@ -29,6 +29,7 @@ Imbuhan bisa ada di depan, di tengah, di belakang, atau mengapit kata. Bunyi sen
 |---|---|---|
 | *pang-...-keun* | minta tolong | *pangmeulikeun* (tolong belikan) |
 | *mang-...-keun* | melakukan untuk orang lain | *mangmeulikeun* (membelikan) |
+| *nga-...-an* | menjadi lebih | *ngagedéan* (menjadi lebih besar) |
 | *pang-...-na* | paling | *panggedéna* (paling besar) |
 | *pa-...-an* | tempat | *pasaréan* (tempat tidur) |
 

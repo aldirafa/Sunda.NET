@@ -18,7 +18,7 @@ When the meaning is clear, the verb can be left out: *Manéhna léos* (off he or
 
 ## Dramatic effect
 
-Lead-in words make a story livelier, especially when something is sudden or unexpected: *Geus dahar saloba kitu, reup saré weh!* (after eating that much, off to sleep, just like that!). With *saré* alone, the sentence feels flat.
+Lead-in words make a story livelier, especially when something is sudden or unexpected: *Geus dahar saloba kitu, reup saré wéh!* (after eating that much, off to sleep, just like that!). With *saré* alone, the sentence feels flat.
 
 ## The form sa-...-na
 

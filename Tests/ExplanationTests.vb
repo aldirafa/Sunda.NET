@@ -6,6 +6,7 @@ Imports System.Text.RegularExpressions
 Imports Microsoft.VisualStudio.TestTools.UnitTesting
 Imports SundaNET.Gramatika
 Imports SundaNET.Kamus
+Imports SundaNET.Serapan
 Imports SundaNET.UndakUsuk
 
 <TestClass>
@@ -21,8 +22,10 @@ Public Class ExplanationTests
     ''' <summary>Every text in one language, without examples from the dictionaries.</summary>
     Private Shared Function GetAll(language As ExplanationLanguage) As IEnumerable(Of Explanation)
         Dim grammar = CreateGrammar()
+        Dim loanwords As New SundaLoanwords(Dictionary)
         Return [Enum].GetValues(Of GrammarTopic)().Select(Function(t) grammar.Explain(t, language, 0)).
-            Concat([Enum].GetValues(Of UndakUsukTopic)().Select(Function(t) UndakUsukGuide.Explain(t, language)))
+            Concat([Enum].GetValues(Of UndakUsukTopic)().Select(Function(t) UndakUsukGuide.Explain(t, language))).
+            Concat([Enum].GetValues(Of LoanwordTopic)().Select(Function(t) loanwords.Explain(t, language, 0)))
     End Function
 
     ''' <summary>The Sundanese in an explanation, which is what is in italics.</summary>
@@ -85,6 +88,18 @@ Public Class ExplanationTests
     End Sub
 
     <TestMethod>
+    Public Sub AddsLoanwordsFromDifferentLanguages()
+        For Each language In Languages
+            Dim pattern = If(language = ExplanationLanguage.Indonesian,
+                             "^- \*(.+?)\*: dari bahasa (Jawa Kuna|\w+) [^\s(]+ \(Wiktionary\)$", "^- \*(.+?)\*: .+, from (Old Javanese|\w+) [^\s(]+ \(Wiktionary\)$")
+            Dim matches = New SundaLoanwords(Dictionary, New Random(1)).Explain(LoanwordTopic.Origins, language, 8).ToMarkdown().
+                ReplaceLineEndings(vbLf).Split(vbLf(0)).TakeLast(8).Select(Function(line) Regex.Match(line, pattern)).ToArray()
+            Assert.IsTrue(matches.All(Function(m) m.Success))
+            Assert.HasCount(8, matches.Select(Function(m) m.Groups(2).Value).Distinct())
+        Next
+    End Sub
+
+    <TestMethod>
     Public Sub ChangesExamplesEachTime()
         Dim grammar = CreateGrammar()
         Dim first = grammar.Explain(GrammarTopic.Verbs, ExplanationLanguage.English).ToMarkdown()
@@ -104,6 +119,8 @@ Public Class ExplanationTests
     Public Sub RejectsUnknownTopicsAndLanguages()
         Assert.ThrowsExactly(Of ArgumentOutOfRangeException)(Sub() UndakUsukGuide.Explain(CType(99, UndakUsukTopic), ExplanationLanguage.English))
         Assert.ThrowsExactly(Of ArgumentOutOfRangeException)(Sub() UndakUsukGuide.Explain(UndakUsukTopic.Levels, CType(99, ExplanationLanguage)))
+        Assert.ThrowsExactly(Of ArgumentOutOfRangeException)(Sub() Call New SundaLoanwords(Dictionary).Explain(CType(99, LoanwordTopic), ExplanationLanguage.English))
+        Assert.ThrowsExactly(Of ArgumentOutOfRangeException)(Sub() Call New SundaLoanwords(Dictionary).Explain(LoanwordTopic.Origins, ExplanationLanguage.English, -1))
         Assert.ThrowsExactly(Of ArgumentOutOfRangeException)(Sub() CreateGrammar().Explain(GrammarTopic.Nouns, ExplanationLanguage.English, -1))
     End Sub
 

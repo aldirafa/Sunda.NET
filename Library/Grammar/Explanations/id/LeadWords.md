@@ -18,7 +18,7 @@ Kalau artinya sudah jelas, kata kerjanya boleh dihilangkan: *Manéhna léos* (di
 
 ## Efek dramatis
 
-Kecap anteuran membuat cerita lebih hidup, apalagi kalau kejadiannya tiba-tiba atau di luar dugaan: *Geus dahar saloba kitu, reup saré weh!* (sudah makan sebanyak itu, eh, langsung tidur saja!). Dengan *saré* saja, kalimatnya terasa datar.
+Kecap anteuran membuat cerita lebih hidup, apalagi kalau kejadiannya tiba-tiba atau di luar dugaan: *Geus dahar saloba kitu, reup saré wéh!* (sudah makan sebanyak itu, eh, langsung tidur saja!). Dengan *saré* saja, kalimatnya terasa datar.
 
 ## Bentuk sa-...-na
 

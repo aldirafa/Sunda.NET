@@ -86,7 +86,7 @@ Dim hasil = soal.Check(jawaban)   ' hasil.IsCorrect, hasil.CorrectAnswer, hasil.
 
 `UndakUsukDictionary` membaca `Library/UndakUsuk/undak-usuk.csv`, tabel yang ditulis sendiri untuk project ini. Tingkatnya empat: kasar, loma, lemes keur sorangan, dan lemes keur batur. Pembedaan lemes itu tidak ada di data kamus. Semua barisnya sudah dicek penutur; baris baru diisi `ya` di kolom `dicek` setelah diperiksa.
 
-### Penjelasan tata bahasa dan undak-usuk
+### Penjelasan tata bahasa, undak-usuk, dan serapan
 
 ```vb
 Dim gramatika As New SundaGrammar()
@@ -94,11 +94,15 @@ Dim penjelasan = gramatika.Explain(GrammarTopic.Verbs, ExplanationLanguage.Indon
 Console.WriteLine(penjelasan.ToPlainText())   ' atau ToMarkdown()
 
 UndakUsukGuide.Explain(UndakUsukTopic.ChoosingWords, ExplanationLanguage.English)
+
+Dim serapan As New SundaLoanwords()
+serapan.Explain(LoanwordTopic.Origins, ExplanationLanguage.Indonesian)
 ```
 
-- Teksnya ditulis sendiri dalam bahasa Indonesia dan Inggris, di `Library/Grammar/Explanations` dan `Library/UndakUsuk/Explanations`. Satu file Markdown per topik, dan teks Sunda selalu miring.
-- Rujukan utamanya *Tata Bahasa Acuan Bahasa Sunda* dan *Undak-usuk dan Dampaknya dalam Perilaku Berbahasa Sunda*. Kalimatnya tidak disalin.
+- Teksnya ditulis sendiri dalam bahasa Indonesia dan Inggris, di folder `Explanations` masing-masing (`Library/Grammar`, `Library/UndakUsuk`, `Library/Loanwords`). Satu file Markdown per topik, dan teks Sunda selalu miring.
+- Rujukan utamanya *Tata Bahasa Acuan Bahasa Sunda* dan *Undak-usuk dan Dampaknya dalam Perilaku Berbahasa Sunda*. Untuk serapan: Nurlatifah dkk. (2017) dan Nurwansah. Kalimatnya tidak disalin.
 - Topik kelas kata mendapat contoh acak dari kamus setiap kali dipanggil, dengan nama sumbernya. Saringannya sama dengan latihan aksara (`TeachingTexts`).
+- Topik asal serapan mendapat contoh acak dari etimologi Wiktionary, sebisa mungkin dari bahasa yang berbeda-beda. Yang asalnya masih "mungkin" tidak dipakai.
 - Tes memastikan kedua bahasa punya contoh Sunda yang sama dan ejaan é-nya cocok dengan kamus.
 
 ### Cek dukungan aksara
