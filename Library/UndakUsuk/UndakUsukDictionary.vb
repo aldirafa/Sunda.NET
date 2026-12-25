@@ -41,11 +41,15 @@ Namespace UndakUsuk
         Public ReadOnly Property Note As String
 
         ''' <summary>The words at a level; empty when that level has no word of its own.</summary>
+        ''' <param name="level">The speech level.</param>
+        ''' <returns>The words, in the order of the list.</returns>
         Public Function GetWords(level As SpeechLevel) As IReadOnlyList(Of String)
             Return words(level)
         End Function
 
         ''' <summary>Every level a word belongs to. Many polite words serve both for oneself and for others.</summary>
+        ''' <param name="word">A Sundanese word, with é written out.</param>
+        ''' <returns>The levels from rude to polite; empty when the entry does not have the word.</returns>
         Public Function GetLevels(word As String) As IReadOnlyList(Of SpeechLevel)
             ArgumentNullException.ThrowIfNull(word)
             Return words.Where(Function(p) p.Value.Contains(word.Trim(), StringComparer.OrdinalIgnoreCase)).
@@ -60,6 +64,7 @@ Namespace UndakUsuk
     ''' </summary>
     Public NotInheritable Class UndakUsukDictionary
 
+        ''' <summary>Reads the list that is embedded in the library.</summary>
         Public Sub New()
             Using stream = GetType(UndakUsukDictionary).Assembly.GetManifestResourceStream("undak-usuk.csv"),
                   reader As New StreamReader(stream)
@@ -68,14 +73,19 @@ Namespace UndakUsuk
             End Using
         End Sub
 
+        ''' <summary>Every entry in the list.</summary>
         Public ReadOnly Property Entries As IReadOnlyList(Of UndakUsukEntry)
 
         ''' <summary>Finds the entries that have a Sundanese word at any level. é has to be written.</summary>
+        ''' <param name="word">A Sundanese word; capitals do not matter.</param>
+        ''' <returns>The entries; empty when there are none.</returns>
         Public Function FindSundanese(word As String) As IReadOnlyList(Of UndakUsukEntry)
             Return Entries.Where(Function(e) e.GetLevels(word).Count > 0).ToList().AsReadOnly()
         End Function
 
         ''' <summary>Finds the entries with an Indonesian meaning.</summary>
+        ''' <param name="meaning">An Indonesian word; capitals do not matter.</param>
+        ''' <returns>The entries; empty when there are none.</returns>
         Public Function FindIndonesian(meaning As String) As IReadOnlyList(Of UndakUsukEntry)
             ArgumentNullException.ThrowIfNull(meaning)
             Return Entries.Where(Function(e) e.Meanings.Contains(meaning.Trim(), StringComparer.OrdinalIgnoreCase)).ToList().AsReadOnly()

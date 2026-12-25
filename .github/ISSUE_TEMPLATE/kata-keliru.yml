@@ -1,0 +1,23 @@
+name: Kata keliru
+description: Ejaan, arti, aksara, atau tingkat bahasa yang salah
+title: "Kata: "
+labels: [kata]
+body:
+  - type: input
+    id: kata
+    attributes:
+      label: Kata atau kalimatnya
+      placeholder: saré
+    validations:
+      required: true
+  - type: textarea
+    id: masalah
+    attributes:
+      label: Apa yang keliru, dan yang benar apa?
+    validations:
+      required: true
+  - type: input
+    id: sumber
+    attributes:
+      label: Kamu tahu dari mana?
+      description: Misalnya nama kamus, atau daerah tempat kata itu dipakai begitu. Jangan tulis data pribadi, laporan ini terbuka untuk umum.

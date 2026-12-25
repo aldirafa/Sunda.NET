@@ -7,20 +7,31 @@ Imports SundaNET.Kamus
 
 Namespace Gramatika
 
+    ''' <summary>What <see cref="SundaGrammar"/> can explain.</summary>
     Public Enum GrammarTopic
+        ''' <summary>Kecap barang.</summary>
         Nouns
+        ''' <summary>Kecap sulur.</summary>
         Pronouns
+        ''' <summary>Kecap pagawéan.</summary>
         Verbs
+        ''' <summary>Kecap sipat.</summary>
         Adjectives
+        ''' <summary>Adverbs.</summary>
         Adverbs
+        ''' <summary>Kecap bilangan.</summary>
         Numerals
+        ''' <summary>Short words that connect or stress others.</summary>
         Particles
         ''' <summary>Kecap anteuran, the short words that lead into a verb, as gék in gék diuk.</summary>
         LeadWords
+        ''' <summary>Prefixes, suffixes, and combinations of them. Infixes are under <see cref="Plurals"/>.</summary>
         Affixes
         ''' <summary>The infixes -ar- and -al-.</summary>
         Plurals
+        ''' <summary>Kecap rajékan: words made by repeating (part of) a word.</summary>
         Reduplication
+        ''' <summary>Word order, and kinds of sentences.</summary>
         Sentences
     End Enum
 
@@ -42,6 +53,7 @@ Namespace Gramatika
         Private ReadOnly random As Random
         Private ReadOnly texts As Lazy(Of TeachingTexts)
 
+        ''' <summary>Prepares the explanations. The dictionaries are not read yet.</summary>
         ''' <param name="dictionary">Where examples come from; by default every dictionary that comes with the library.</param>
         ''' <param name="random">Pass a seeded one to get the same examples again.</param>
         Public Sub New(Optional dictionary As SundaDictionary = Nothing, Optional random As Random = Nothing)
@@ -51,10 +63,14 @@ Namespace Gramatika
         End Sub
 
         ''' <summary>Explains a topic.</summary>
+        ''' <param name="topic">What to explain.</param>
+        ''' <param name="language">The language of the text, and of the meanings in the examples.</param>
         ''' <param name="exampleCount">
         ''' How many words to add from the dictionaries, different ones each time. Only word classes have them; there are fewer
         ''' when the dictionaries do not have enough.
         ''' </param>
+        ''' <returns>The explanation, with examples at the end if there are any.</returns>
+        ''' <exception cref="ArgumentOutOfRangeException"><paramref name="exampleCount"/> is negative, or another value is unknown.</exception>
         Public Function Explain(topic As GrammarTopic, language As ExplanationLanguage, Optional exampleCount As Integer = 5) As Explanation
             ArgumentOutOfRangeException.ThrowIfNegative(exampleCount)
             Dim markdown = Explanation.ReadMarkdown("Grammar", topic.ToString(), language)

@@ -8,13 +8,17 @@ Imports SundaNET.Kamus
 
 Namespace Serapan
 
+    ''' <summary>What <see cref="SundaLoanwords"/> can explain.</summary>
     Public Enum LoanwordTopic
         ''' <summary>The languages Sundanese borrowed from.</summary>
         Origins
+        ''' <summary>How sounds changed, such as f to p and z to j.</summary>
         SoundChanges
+        ''' <summary>How loanwords are written.</summary>
         Spelling
         ''' <summary>Affixes and reduplication on loanwords.</summary>
         WordForms
+        ''' <summary>Loanwords that came to mean something else.</summary>
         MeaningShifts
         ''' <summary>Which form to use when a loanword has several.</summary>
         StandardForms
@@ -47,6 +51,7 @@ Namespace Serapan
         Private ReadOnly random As Random
         Private ReadOnly loanwords As Lazy(Of IReadOnlyList(Of Loanword))
 
+        ''' <summary>Prepares the explanations. The dictionaries are not read yet.</summary>
         ''' <param name="dictionary">Where examples come from; by default every dictionary that comes with the library.</param>
         ''' <param name="random">Pass a seeded one to get the same examples again.</param>
         Public Sub New(Optional dictionary As SundaDictionary = Nothing, Optional random As Random = Nothing)
@@ -56,9 +61,13 @@ Namespace Serapan
         End Sub
 
         ''' <summary>Explains a topic.</summary>
+        ''' <param name="topic">What to explain.</param>
+        ''' <param name="language">The language of the text. Meanings of examples are only given in English.</param>
         ''' <param name="exampleCount">
         ''' How many words to add from the dictionaries, different ones each time. Only <see cref="LoanwordTopic.Origins"/> has them.
         ''' </param>
+        ''' <returns>The explanation, with examples at the end if there are any.</returns>
+        ''' <exception cref="ArgumentOutOfRangeException"><paramref name="exampleCount"/> is negative, or another value is unknown.</exception>
         Public Function Explain(topic As LoanwordTopic, language As ExplanationLanguage, Optional exampleCount As Integer = 5) As Explanation
             ArgumentOutOfRangeException.ThrowIfNegative(exampleCount)
             Dim markdown = Explanation.ReadMarkdown("Loanwords", topic.ToString(), language)

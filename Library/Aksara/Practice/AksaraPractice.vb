@@ -32,6 +32,7 @@ Namespace Aksara
         Private ReadOnly sentenceTexts As IReadOnlyList(Of TeachingText)
         Private ReadOnly templateTexts As IReadOnlyList(Of TeachingText)
 
+        ''' <summary>Collects the words and sentences that are suitable for practising.</summary>
         ''' <param name="dictionary">Where words come from; by default every dictionary that comes with the library.</param>
         ''' <param name="random">Pass a seeded one to get the same questions again.</param>
         Public Sub New(Optional dictionary As SundaDictionary = Nothing, Optional random As Random = Nothing)
@@ -64,6 +65,8 @@ Namespace Aksara
 
         ''' <summary>Makes a question about a random word.</summary>
         ''' <exception cref="InvalidOperationException">The dictionary has no suitable words.</exception>
+        ''' <param name="kind">The kind of question.</param>
+        ''' <returns>A new question. The same word can come up again.</returns>
         Public Function CreateWordQuestion(kind As QuestionKind) As PracticeQuestion
             If wordTexts.Count = 0 Then Throw New InvalidOperationException("The dictionary has no suitable words.")
             ' Some words are too short for wrong choices.
@@ -75,14 +78,18 @@ Namespace Aksara
         End Function
 
         ''' <summary>Makes a question about a random sentence: half the time an example from a dictionary, if there are any.</summary>
+        ''' <param name="kind">The kind of question.</param>
+        ''' <returns>A new question. The same sentence can come up again.</returns>
         Public Function CreateSentenceQuestion(kind As QuestionKind) As PracticeQuestion
             Dim useExample = sentenceTexts.Count > 0 AndAlso random.Next(2) = 0
             Return TryCreate(kind, Pick(If(useExample, sentenceTexts, templateTexts)))
         End Function
 
         ''' <summary>Makes a question about your own text.</summary>
+        ''' <param name="kind">The kind of question.</param>
         ''' <param name="latin">Sundanese in Latin letters, with é, e, and eu written apart.</param>
         ''' <exception cref="ArgumentException">The text is empty, or too short to make wrong choices from.</exception>
+        ''' <returns>A new question, without a meaning or a source.</returns>
         Public Function CreateQuestion(kind As QuestionKind, latin As String) As PracticeQuestion
             ArgumentException.ThrowIfNullOrWhiteSpace(latin)
             Dim question = TryCreate(kind, New TeachingText(latin, Nothing, DictionaryLanguage.Indonesian, Nothing))

@@ -22,17 +22,20 @@ Namespace Kamus
         Private ReadOnly indexes As New Dictionary(Of DictionaryLanguage, SearchIndex)
 
         ''' <summary>Loads every dictionary from the folder that is copied next to the application.</summary>
+        ''' <exception cref="IOException">A file is missing or cannot be read.</exception>
         Public Sub New()
             Me.New(DictionarySource.All)
         End Sub
 
+        ''' <summary>Loads the dictionaries you choose.</summary>
         ''' <param name="sources">The dictionaries to load. Their order ranks equally good results.</param>
         ''' <param name="folder">The folder with the JSON files; by default Data/Kamus next to the application.</param>
+        ''' <exception cref="IOException">A file is missing or cannot be read.</exception>
         Public Sub New(sources As IEnumerable(Of DictionarySource), Optional folder As String = Nothing)
             ArgumentNullException.ThrowIfNull(sources)
 
             Me.Sources = sources.Distinct().ToList().AsReadOnly()
-            folder = If(folder, Path.Combine(AppContext.BaseDirectory, "Data", "Kamus"))
+            folder = If(folder, FindFolder())
             For Each language In [Enum].GetValues(Of DictionaryLanguage)()
                 indexes.Add(language, New SearchIndex(language))
             Next
@@ -50,6 +53,7 @@ Namespace Kamus
             Entries = allEntries.AsReadOnly()
         End Sub
 
+        ''' <summary>The dictionaries that were loaded.</summary>
         Public ReadOnly Property Sources As IReadOnlyList(Of DictionarySource)
 
         ''' <summary>Every entry, in the order of the sources.</summary>
@@ -88,6 +92,20 @@ Namespace Kamus
                 DistinctBy(Function(h) h.Candidate.Entry).
                 Select(Function(h) New SearchResult(h.Kind, h.Candidate.Text, h.Candidate.Entry, h.Candidate.Sense, h.Candidate.Term)).
                 ToArray()
+        End Function
+
+        ''' <summary>
+        ''' Finds the files next to the application, or else near the library: scripts and notebooks load it from the folder
+        ''' of the NuGet package, where the files are two folders up.
+        ''' </summary>
+        Private Shared Function FindFolder() As String
+            Dim candidates As New List(Of String) From {Path.Combine(AppContext.BaseDirectory, "Data", "Kamus")}
+            Dim library = Path.GetDirectoryName(GetType(SundaDictionary).Assembly.Location)
+            If Not String.IsNullOrEmpty(library) Then
+                candidates.Add(Path.Combine(library, "Data", "Kamus"))
+                candidates.Add(Path.GetFullPath(Path.Combine(library, "..", "..", "Data", "Kamus")))
+            End If
+            Return If(candidates.Find(AddressOf Directory.Exists), candidates(0))
         End Function
 
         Private Sub AddToIndex(entry As DictionaryEntry)

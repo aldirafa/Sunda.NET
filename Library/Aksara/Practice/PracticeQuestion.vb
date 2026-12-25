@@ -6,6 +6,7 @@ Imports SundaNET.Kamus
 
 Namespace Aksara
 
+    ''' <summary>What a question shows, and how it is answered.</summary>
     Public Enum QuestionKind
         ''' <summary>Latin text is shown; the answer is typed in Sundanese script.</summary>
         WriteAksara
@@ -34,6 +35,7 @@ Namespace Aksara
             Source = text.Source
         End Sub
 
+        ''' <summary>What the question shows, and how it is answered.</summary>
         Public ReadOnly Property Kind As QuestionKind
 
         ''' <summary>The Latin text. Part of the answer for <see cref="QuestionKind.WriteLatin"/> and <see cref="QuestionKind.ChooseLatin"/>.</summary>
@@ -58,6 +60,7 @@ Namespace Aksara
         ''' <summary>What the text means, or Nothing when unknown.</summary>
         Public ReadOnly Property Meaning As String
 
+        ''' <summary>The language of <see cref="Meaning"/>. Without a meaning, this says nothing.</summary>
         Public ReadOnly Property MeaningLanguage As DictionaryLanguage
 
         ''' <summary>The dictionary the text comes from, or Nothing when it does not come from one. Show its name.</summary>
@@ -68,6 +71,8 @@ Namespace Aksara
         ''' words are ignored.
         ''' </summary>
         ''' <exception cref="InvalidOperationException">The question asks for true or false.</exception>
+        ''' <param name="answer">The text that was typed, or one of <see cref="Choices"/>.</param>
+        ''' <returns>Whether the answer is right, and which words were not.</returns>
         Public Function Check(answer As String) As PracticeResult
             ArgumentNullException.ThrowIfNull(answer)
             If Kind = QuestionKind.TrueOrFalse Then Throw New InvalidOperationException("Answer this question with True or False.")
@@ -85,6 +90,8 @@ Namespace Aksara
 
         ''' <summary>Checks the answer to a <see cref="QuestionKind.TrueOrFalse"/> question.</summary>
         ''' <exception cref="InvalidOperationException">The question asks for something else.</exception>
+        ''' <param name="answer">True when both texts are said to match.</param>
+        ''' <returns>Whether the answer is right.</returns>
         Public Function Check(answer As Boolean) As PracticeResult
             If Kind <> QuestionKind.TrueOrFalse Then Throw New InvalidOperationException("Answer this question with a text.")
             Return New PracticeResult(answer = Converter.IsValidSpelling(Latin, Aksara), Converter.ToSunda(Latin), {})
@@ -151,6 +158,7 @@ Namespace Aksara
             Me.MissedWords = missedWords
         End Sub
 
+        ''' <summary>Whether the whole answer is right.</summary>
         Public ReadOnly Property IsCorrect As Boolean
 
         ''' <summary>A right answer. Others may exist, see <see cref="SundaConverter.GetSpellings"/>.</summary>

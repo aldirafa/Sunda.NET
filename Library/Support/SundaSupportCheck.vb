@@ -29,6 +29,7 @@ Public NotInheritable Class SundaRendererSupport
     ''' <summary>DirectWrite and GDI on Windows, Core Text on macOS, fontconfig on Linux.</summary>
     Public ReadOnly Property Name As String
 
+    ''' <summary>Whether the script is shown, instead of boxes.</summary>
     Public ReadOnly Property IsSupported As Boolean
 
     ''' <summary>The font that shows the script, or Nothing when there is none or the engine does not tell.</summary>
@@ -46,11 +47,13 @@ Public NotInheritable Class SundaSupportReport
         Status = GetStatus(renderers, installedFonts.Count > 0)
     End Sub
 
+    ''' <summary>The conclusion from all text engines together.</summary>
     Public ReadOnly Property Status As SundaSupport
 
     ''' <summary>The font that was checked, or Nothing when nothing could be checked.</summary>
     Public ReadOnly Property UIFont As String
 
+    ''' <summary>The outcome for each text engine; empty when nothing could be checked.</summary>
     Public ReadOnly Property Renderers As IReadOnlyList(Of SundaRendererSupport)
 
     ''' <summary>Installed font families that have the whole script. Offer these when the status is not Supported.</summary>
@@ -90,6 +93,7 @@ Public Module SundaSupportCheck
     ''' <param name="uiFont">The font to check; by default the one the system uses.</param>
     ''' <exception cref="ComponentModel.Win32Exception">Windows refused a drawing or font request.</exception>
     ''' <exception cref="Runtime.InteropServices.COMException">DirectWrite refused a request.</exception>
+    ''' <returns>The outcome, for each text engine and in short.</returns>
     Public Function Check(Optional uiFont As String = Nothing) As SundaSupportReport
         If OperatingSystem.IsWindowsVersionAtLeast(6, 3) Then
             uiFont = If(uiFont, Gdi.GetMessageFontName())

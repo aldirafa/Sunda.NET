@@ -8,7 +8,9 @@ Imports System.Text.RegularExpressions
 
 ''' <summary>The languages explanations are written in.</summary>
 Public Enum ExplanationLanguage
+    ''' <summary>Indonesian.</summary>
     Indonesian
+    ''' <summary>English.</summary>
     English
 End Enum
 
@@ -25,15 +27,19 @@ Public NotInheritable Class Explanation
         Title = RemoveEmphasis(Me.markdown.Split(vbLf(0))(0).TrimStart("#"c, " "c))
     End Sub
 
+    ''' <summary>The title, without markup.</summary>
     Public ReadOnly Property Title As String
+    ''' <summary>The language the text is written in.</summary>
     Public ReadOnly Property Language As ExplanationLanguage
 
     ''' <summary>Returns the text as Markdown. Sundanese is in italics; tables follow the GitHub style.</summary>
+    ''' <returns>The whole text, starting with the title as a heading.</returns>
     Public Function ToMarkdown() As String
         Return markdown.ReplaceLineEndings()
     End Function
 
     ''' <summary>Returns the text without markup. Headings are underlined and table columns are aligned with spaces.</summary>
+    ''' <returns>The whole text, starting with the title.</returns>
     Public Function ToPlainText() As String
         Dim result As New StringBuilder()
         Dim lines = markdown.Split(vbLf(0))
@@ -53,6 +59,8 @@ Public NotInheritable Class Explanation
         Return result.ToString().TrimEnd()
     End Function
 
+    ''' <summary>Returns <see cref="Title"/>.</summary>
+    ''' <returns>The title.</returns>
     Public Overrides Function ToString() As String
         Return Title
     End Function

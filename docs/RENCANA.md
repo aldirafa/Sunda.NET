@@ -22,7 +22,9 @@ Status pengerjaan ada di [PROGRES.md](PROGRES.md).
 | `Tools/DataPrep` | Skrip pengolah data, tidak ikut dirilis |
 | `Tools/IsiAksara` | Pengisi aksara yang kosong di data Wiktionary, tidak ikut dirilis |
 | `Tools/CekDukungan` | Pencetak hasil cek dukungan, tidak ikut dirilis |
+| `Tools/CekContoh` | Menjalankan contoh kode di README dan wiki dengan paket NuGet |
 | `Tests` | Tes MSTest |
+| `docs/wiki` | Isi wiki, disalin ke GitHub oleh `wiki.yml` |
 | Aplikasi | Belum dibuat |
 
 ## Keputusan
@@ -33,6 +35,9 @@ Status pengerjaan ada di [PROGRES.md](PROGRES.md).
 - **Kalimat latihan:** templat kalimat dan contoh dari Kaikki, tanpa AI.
 - **Buku tata bahasa:** jadi rujukan, teksnya tidak disalin otomatis karena banyak salah OCR.
 - **PDF:** tidak pernah masuk repo.
+- **Target library:** .NET 10, versi LTS. Aplikasi .NET 11 tetap bisa memakainya. Tes dijalankan di keduanya.
+- **Paket NuGet:** satu paket, `Sunda.NET`. Kamusnya ikut sebagai file dan disalin ke aplikasi oleh `Library/buildTransitive/Sunda.NET.targets`. Dua kamus Balai Bahasa bisa ditinggal dengan `SundaNetIncludeBalaiBahasa`.
+- **Rilis:** lihat [RILIS.md](RILIS.md).
 
 ### API kamus
 
@@ -132,4 +137,4 @@ Batasnya: beberapa aplikasi memilih font pengganti sendiri. Di PC pengembang, WP
 
 Kode: GPL-3.0-or-later, mengikuti konverter acuannya ([LICENSE](../LICENSE)). Data punya ketentuan sendiri per sumber ([LICENSE-DATA.md](../LICENSE-DATA.md)).
 
-Sebelum repo dipublikasikan, izin Balai Bahasa sebaiknya ada secara tertulis, terutama untuk menyebarkan JSON hasil ekstraksinya.
+Izin Balai Bahasa untuk menyebarkan JSON hasil ekstraksinya sudah dikonfirmasi pemilik project.

@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      # Tanpa font Sunda, tes cek dukungan di Linux tidak punya yang bisa dites.
+      - name: Pasang font Sunda
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -qq -y fonts-noto-core
+      - run: dotnet build Sunda.NET.slnx -c Release -warnaserror
+      - run: dotnet test Tests/Tests.vbproj -c Release --no-build
+      - name: Hasil cek dukungan aksara
+        run: dotnet run --project Tools/CekDukungan -c Release --no-build
+      - run: dotnet pack Library/Library.vbproj -c Release --no-build -o artifacts -p:PackageVersion=0.0.0-ci
+      - name: Jalankan contoh di dokumentasi dengan paketnya
+        shell: bash
+        run: |
+          python=$(command -v python3 || command -v python)
+          "$python" Tools/CekContoh/cek_contoh.py artifacts/Sunda.NET.0.0.0-ci.nupkg

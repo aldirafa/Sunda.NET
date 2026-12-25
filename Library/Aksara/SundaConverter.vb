@@ -74,6 +74,7 @@ Namespace Aksara
 
         ''' <summary>Converts Latin text to Sundanese script, exactly as the reference algorithm does.</summary>
         ''' <param name="latin">The text to convert. Characters without a Sundanese counterpart are kept.</param>
+        ''' <returns>The text in Sundanese script. Numbers are put between bars, as in |᮲᮰᮲᮶|.</returns>
         Public Function ToSunda(latin As String) As String
             Dim result As New StringBuilder()
             For Each segment In Split(latin)
@@ -84,6 +85,7 @@ Namespace Aksara
 
         ''' <summary>Converts Sundanese script to Latin text.</summary>
         ''' <param name="sunda">The text to convert. Characters outside the script are kept.</param>
+        ''' <returns>The text in lowercase Latin letters.</returns>
         Public Function ToLatin(sunda As String) As String
             ArgumentNullException.ThrowIfNull(sunda)
 
@@ -140,6 +142,8 @@ Namespace Aksara
         ''' use <see cref="IsValidSpelling"/>.
         ''' </para>
         ''' </remarks>
+        ''' <param name="latin">The text to convert.</param>
+        ''' <returns>The spellings, made one at a time.</returns>
         Public Function GetSpellings(latin As String) As IEnumerable(Of String)
             Return Combine(Split(latin))
         End Function
@@ -148,6 +152,9 @@ Namespace Aksara
         ''' Tells whether <paramref name="sunda"/> is one of the accepted spellings of <paramref name="latin"/>.
         ''' Suitable for long texts.
         ''' </summary>
+        ''' <param name="latin">The text in Latin letters.</param>
+        ''' <param name="sunda">The text in Sundanese script to check.</param>
+        ''' <returns>True when the whole text is an accepted spelling.</returns>
         Public Function IsValidSpelling(latin As String, sunda As String) As Boolean
             ArgumentNullException.ThrowIfNull(sunda)
 

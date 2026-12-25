@@ -54,7 +54,17 @@ Terakhir diperbarui: 25 Desember 2026
 - [x] `.gitignore`, termasuk semua PDF
 - [x] `git init` dan commit pertama
 - [x] File lisensi kode dan data
-- [ ] Izin tertulis Balai Bahasa, sebelum repo dipublikasikan
+- [x] Izin Balai Bahasa, dikonfirmasi pemilik project
+
+## Publikasi
+
+- [x] Repo publik di GitHub
+- [x] Dokumentasi XML untuk semua yang publik, dijaga tes
+- [x] README (Indonesia dan Inggris), wiki, CONTRIBUTING, dan formulir laporan
+- [x] Workflow CI, sinkron wiki, dan rilis ditulis
+- [ ] CI hijau di Windows, macOS, dan Linux
+- [x] Trusted Publishing di nuget.org ([RILIS.md](RILIS.md))
+- [ ] Rilis 0.1.0
 
 ## Catatan
 

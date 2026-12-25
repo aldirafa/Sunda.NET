@@ -56,7 +56,6 @@ Public Class SundaSupportCheckTests
 
     ''' <summary>A font that has the script must work in every engine when it is chosen directly.</summary>
     <TestMethod>
-    <OSCondition(OperatingSystems.Windows Or OperatingSystems.OSX)>
     Public Sub AgreesThatInstalledFontsWork()
         Dim fonts = SundaSupportCheck.Check().InstalledFonts
         If fonts.Count = 0 Then Assert.Inconclusive("No Sundanese font is installed.")

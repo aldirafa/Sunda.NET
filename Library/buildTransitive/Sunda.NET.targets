@@ -1,0 +1,14 @@
+<Project>
+
+  <!--
+    Copies the dictionaries to Data\Kamus next to the application.
+    Set SundaNetIncludeBalaiBahasa to false to leave out the two books, for example in an application that is sold:
+    they may not be resold. See LICENSE-DATA.md.
+  -->
+  <ItemGroup>
+    <_SundaNetData Include="$(MSBuildThisFileDirectory)..\Data\Kamus\*" />
+    <_SundaNetData Remove="$(MSBuildThisFileDirectory)..\Data\Kamus\kamus-*.json" Condition="'$(SundaNetIncludeBalaiBahasa)' == 'false'" />
+    <None Include="@(_SundaNetData)" Link="Data\Kamus\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+</Project>

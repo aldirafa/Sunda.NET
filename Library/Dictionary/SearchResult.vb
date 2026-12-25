@@ -19,6 +19,7 @@ Namespace Kamus
         WithinText
     End Enum
 
+    ''' <summary>One entry found by a search.</summary>
     Public NotInheritable Class SearchResult
 
         Friend Sub New(kind As MatchKind, matchedText As String, entry As DictionaryEntry, sense As DictionarySense, term As DictionaryTerm)
@@ -36,12 +37,15 @@ Namespace Kamus
             End If
         End Sub
 
+        ''' <summary>How well the entry matches the search text.</summary>
         Public ReadOnly Property Kind As MatchKind
 
         ''' <summary>The text in the dictionary that matched.</summary>
         Public ReadOnly Property MatchedText As String
 
+        ''' <summary>The translations of the entry, in <see cref="TranslationLanguage"/>.</summary>
         Public ReadOnly Property Translations As IReadOnlyList(Of String)
+        ''' <summary>The language of <see cref="Translations"/>.</summary>
         Public ReadOnly Property TranslationLanguage As DictionaryLanguage
 
         ''' <summary>The full entry, with speech levels, examples and so on.</summary>
@@ -53,12 +57,15 @@ Namespace Kamus
         ''' <summary>The term that matched, or Nothing when the headword matched.</summary>
         Public ReadOnly Property Term As DictionaryTerm
 
+        ''' <summary>The dictionary the entry comes from. Show its name together with the result.</summary>
         Public ReadOnly Property Source As DictionarySource
             Get
                 Return Entry.Source
             End Get
         End Property
 
+        ''' <summary>Returns the matched text, its translations and the source on one line.</summary>
+        ''' <returns>For example "tidur = saré (NusaX)".</returns>
         Public Overrides Function ToString() As String
             Return $"{MatchedText} = {String.Join(", ", Translations)} ({Source})"
         End Function

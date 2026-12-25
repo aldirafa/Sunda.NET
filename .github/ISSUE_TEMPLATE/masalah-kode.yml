@@ -1,0 +1,10 @@
+name: Masalah kode atau usulan
+description: Error, hasil yang tidak sesuai, atau fitur yang kamu butuhkan
+body:
+  - type: textarea
+    id: isi
+    attributes:
+      label: Ceritakan masalah atau usulannya
+      description: Untuk error, sertakan potongan kode, pesan errornya, serta versi Sunda.NET, .NET, dan sistem operasimu.
+    validations:
+      required: true

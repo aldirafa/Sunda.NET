@@ -11,10 +11,13 @@ Namespace Kamus
     ''' </summary>
     Public Class DictionaryEntry
 
+        ''' <summary>The dictionary this entry comes from. Show its name together with the entry.</summary>
         <JsonIgnore>
         Public Property Source As DictionarySource
 
+        ''' <summary>A number that stays the same as long as the source file does. It is only unique within its source.</summary>
         Public Property Id As String
+        ''' <summary>The word or phrase that is looked up, exactly as in the source. Show <see cref="DisplayText"/> instead.</summary>
         Public Property Headword As String
 
         ''' <summary>The headword with é written out, when the source spells it differently.</summary>
@@ -40,8 +43,10 @@ Namespace Kamus
         ''' <summary>lemma, derived or compound.</summary>
         Public Property Type As String
 
+        ''' <summary>The headword that a derived word or compound is listed under in the book.</summary>
         Public Property Parent As String
 
+        ''' <summary>Tells apart headwords that are spelled the same but have nothing to do with each other: 1, 2, and so on.</summary>
         <JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)>
         Public Property Homonym As Integer?
 
@@ -53,18 +58,31 @@ Namespace Kamus
         <JsonPropertyName("posDetail")>
         Public Property PartOfSpeechDetail As String
 
+        ''' <summary>Other labels in the source, abbreviated as in the book: "cak" for colloquial, "Isl" for Islam.</summary>
         Public Property Labels As IReadOnlyList(Of String) = Array.Empty(Of String)()
+        ''' <summary>The meanings of the headword.</summary>
         Public Property Senses As IReadOnlyList(Of DictionarySense) = Array.Empty(Of DictionarySense)()
+        ''' <summary>The pronunciation as printed. Kamus Ukuran writes ê for e, and ĕ for eu.</summary>
         Public Property Pronunciation As String
+        ''' <summary>The pronunciation in the International Phonetic Alphabet, from Wiktionary.</summary>
         Public Property Ipa As IReadOnlyList(Of String) = Array.Empty(Of String)()
+        ''' <summary>Where the word comes from, in English, from Wiktionary.</summary>
         Public Property Etymology As String
+        ''' <summary>Active forms of a verb, as "ngaput" is of "kaput". From Wiktionary.</summary>
         Public Property Active As IReadOnlyList(Of String) = Array.Empty(Of String)()
+        ''' <summary>Passive forms of a verb, as "dikaput" is of "kaput". From Wiktionary.</summary>
         Public Property Passive As IReadOnlyList(Of String) = Array.Empty(Of String)()
+        ''' <summary>Plural forms, as "barudak". From Wiktionary.</summary>
         Public Property Plural As IReadOnlyList(Of String) = Array.Empty(Of String)()
+        ''' <summary>Forms used to give an order. From Wiktionary.</summary>
         Public Property Imperative As IReadOnlyList(Of String) = Array.Empty(Of String)()
+        ''' <summary>Words with the same meaning, when the source does not say which sense they belong to.</summary>
         Public Property Synonyms As IReadOnlyList(Of String) = Array.Empty(Of String)()
+        ''' <summary>Words with the opposite meaning, when the source does not say which sense they belong to.</summary>
         Public Property Antonyms As IReadOnlyList(Of String) = Array.Empty(Of String)()
+        ''' <summary>Words and names made from the headword. From Wiktionary.</summary>
         Public Property Derived As IReadOnlyList(Of String) = Array.Empty(Of String)()
+        ''' <summary>Words with the same origin. From Wiktionary.</summary>
         Public Property Related As IReadOnlyList(Of String) = Array.Empty(Of String)()
 
         ''' <summary>The printed page number.</summary>
@@ -73,6 +91,7 @@ Namespace Kamus
         ''' <summary>Why the entry still needs checking; empty when nothing is known to be wrong.</summary>
         Public Property Review As IReadOnlyList(Of String) = Array.Empty(Of String)()
 
+        ''' <summary>What is odd about the entry in the book, in Indonesian. The entry itself is left as printed.</summary>
         Public Property ReviewNote As String
 
         ''' <summary>The headword to show, and to give to <see cref="Aksara.SundaConverter"/>.</summary>
@@ -83,6 +102,8 @@ Namespace Kamus
             End Get
         End Property
 
+        ''' <summary>Returns <see cref="DisplayText"/>.</summary>
+        ''' <returns>The headword to show.</returns>
         Public Overrides Function ToString() As String
             Return DisplayText
         End Function
@@ -92,6 +113,7 @@ Namespace Kamus
     ''' <summary>One meaning of an entry.</summary>
     Public Class DictionarySense
 
+        ''' <summary>The translations in this sense.</summary>
         Public Property Terms As IReadOnlyList(Of DictionaryTerm) = Array.Empty(Of DictionaryTerm)()
 
         ''' <summary>A broader meaning shared by several senses.</summary>
@@ -104,14 +126,19 @@ Namespace Kamus
         ''' <summary>The speech level of the headword in this sense: lemes, loma or kasar.</summary>
         Public Property Register As String
 
+        ''' <summary>A remark about <see cref="Register"/>, for example "ka batur": only about others.</summary>
         Public Property RegisterNote As String
+        ''' <summary>Labels in the source for this sense only, for example "collective".</summary>
         Public Property Labels As IReadOnlyList(Of String) = Array.Empty(Of String)()
 
         ''' <summary>The headwords this sense merely points to, as "mega" does to "méga".</summary>
         Public Property RefersTo As IReadOnlyList(Of String) = Array.Empty(Of String)()
 
+        ''' <summary>Sentences or phrases that show the headword in this sense.</summary>
         Public Property Examples As IReadOnlyList(Of DictionaryExample) = Array.Empty(Of DictionaryExample)()
+        ''' <summary>Words with the same meaning.</summary>
         Public Property Synonyms As IReadOnlyList(Of String) = Array.Empty(Of String)()
+        ''' <summary>Words with the opposite meaning.</summary>
         Public Property Antonyms As IReadOnlyList(Of String) = Array.Empty(Of String)()
 
     End Class
@@ -131,6 +158,7 @@ Namespace Kamus
         ''' <summary><see cref="Spelling"/> is a guess that no speaker has confirmed.</summary>
         Public Property SpellingGuessed As Boolean
 
+        ''' <summary>A remark in brackets behind the term in the book.</summary>
         Public Property Note As String
 
         ''' <summary>The speech level of this word: lemes or kasar.</summary>
@@ -139,6 +167,7 @@ Namespace Kamus
         ''' <summary>The book does not make clear whether a preceding speech level applies to this word too.</summary>
         Public Property RegisterUncertain As Boolean
 
+        ''' <summary>The book marks this translation as figurative.</summary>
         Public Property Figurative As Boolean
 
         ''' <summary>The text to show, and to give to <see cref="Aksara.SundaConverter"/>.</summary>
@@ -149,14 +178,19 @@ Namespace Kamus
             End Get
         End Property
 
+        ''' <summary>Returns <see cref="DisplayText"/>.</summary>
+        ''' <returns>The text to show.</returns>
         Public Overrides Function ToString() As String
             Return DisplayText
         End Function
 
     End Class
 
+    ''' <summary>A phrase or sentence that shows how a word is used.</summary>
     Public Class DictionaryExample
+        ''' <summary>The example in Sundanese.</summary>
         Public Property Text As String
+        ''' <summary>What the example means, in English.</summary>
         Public Property Translation As String
 
         ''' <summary>Where the example was quoted from.</summary>
