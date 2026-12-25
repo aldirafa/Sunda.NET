@@ -1,0 +1,9 @@
+# Buku sumber: penulisnya minta PDF tidak disebarkan
+*.pdf
+
+# Hasil build dan pengaturan lokal
+bin/
+obj/
+.vs/
+*.user
+__pycache__/

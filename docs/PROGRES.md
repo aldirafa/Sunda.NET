@@ -1,0 +1,61 @@
+# Progres
+
+Terakhir diperbarui: 25 Desember 2026
+
+## 1. Data kamus
+
+- [x] Ekstrak Kamus Indonesia-Sunda-Cerbon: 11.442 entri, 14.454 padanan
+- [x] Salin Kamus Ukuran Sunda-Indonesia: 1.103 entri
+- [ ] Periksa 176 + 14 entri bertanda `review`
+- [x] Bersihkan `sundanese.csv`: 477 entri, 993 pasangan
+- [x] Bersihkan Kaikki: 2.613 entri
+- [x] Tebak é untuk 141 padanan NusaX (132 kata) di `Tools/DataPrep/koreksi_ejaan.csv`
+- [x] Konfirmasi tebakan é ke penutur: semua kecuali 2 kata
+- [ ] Sisa 2 kata `ragu`: *nembo* dan *reres*
+- [x] *ngéwa* dan turunannya memakai é, dikonfirmasi penutur
+- [ ] Isi ulang ejaan aksara 830 entri Wiktionary memakai konverter
+
+## 2. Konverter aksara
+
+- [x] Port algoritma acuan: `SundaNET.Aksara.SundaConverter`
+- [x] Semua ejaan yang sah: `GetSpellings` dan `IsValidSpelling`
+- [x] Project tes: `Tests`, jalankan dengan `dotnet test Tests/Tests.vbproj`
+
+## 3–7
+
+- [ ] API kamus
+- [ ] Cek dukungan aksara
+- [ ] Tata bahasa, undak-usuk, serapan
+- [ ] Latihan aksara
+- [ ] Aplikasi
+
+## Fondasi
+
+- [x] `RootNamespace` jadi `SundaNET`
+- [x] `.gitignore`, termasuk semua PDF
+- [x] `git init` dan commit pertama
+- [ ] File lisensi kode dan data
+
+## Catatan
+
+**25 Des 2026, konverter.** Hasilnya dibandingkan dengan menjalankan kode TypeScript aslinya.
+
+- 58.743 teks (isi kamus, contoh kalimat, dan teks acak, dua arah) hasilnya sama persis. 3.013 di antaranya tersimpan di `Tests/Data/acuan.jsonl` dan dites setiap kali.
+- Dari 1.782 ejaan aksara di data Wiktionary, 1.721 diterima konverter. 61 sisanya berbeda, kebanyakan karena *eu* dipecah jadi e+u atau pamaéh dipakai untuk h, r, ng.
+
+**25 Des 2026, aturan e.** Sunda.NET memakai tiga e: e, é, dan eu.
+
+- Menurut pemilik project, Balai Bahasa sempat menyatukan e supaya serapan Indonesia lebih gampang, kira-kira 2010–2018 (seingatnya), lalu kembali ke tiga e. Buku yang baru aman dipakai.
+- Bukunya tetap membedakan é: dari 242 kata yang juga ada di kamus lain, 235 ejaannya sama. 7 yang beda bisa salah di sisi mana pun.
+- Kalau penutur dan buku berbeda, ejaan penutur yang dipakai. Teks asli buku tetap disimpan.
+
+**25 Des 2026, data sisa.** CSV dan Kaikki selesai dirapikan dengan `Tools/DataPrep/bersihkan_sumber.py`.
+
+- Semua pasangan CSV dan semua teks arti Kaikki masih utuh setelah dirapikan. Yang dibuang hanya 2 pasangan dobel dan 1 makna kosong di *lawé*, beserta contoh kalimatnya.
+- é di NusaX dipulihkan dari kamus lain: 178 padanan dapat ejaan, 141 sisanya ditebak Claude. Tebakan itu sudah dicek penutur, tersisa 2 kata ragu. Diuji pada kata ber-é di Wiktionary, tebakannya cocok 117 dari 123.
+- Dari ejaan aksara Wiktionary, 842 dibuang karena tidak terbaca balik jadi lemanya.
+
+**25 Des 2026.** Dua kamus PDF selesai diekstrak.
+
+- Kamus Indonesia-Sunda: jumlah tiap huruf di kolom Sunda sama persis antara PDF dan JSON (116.676 huruf). Lima halaman dicocokkan dengan gambar bukunya. Isi terjemahannya belum diperiksa penutur.
+- Kamus Ukuran: hurufnya berupa gambar, jadi disalin Claude dengan membaca halamannya, lalu dibandingkan dengan OCR Windows. Dari 5.911 kata, 182 berbeda, dan setelah dilihat satu-satu tampak sebagai salah baca OCR.

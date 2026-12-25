@@ -1,0 +1,15 @@
+https://repositori.kemendikdasmen.go.id/39117/
+Ruhimat, Mamat (2025) Modul ajar membaca dan menulis aksara Sunda (maca jeung nulis aksara Sunda): materi revitalisasi bahasa daerah jenjang SD dan SMP. [Teaching Resource]
+Modul Maca & Nulis Aksun RBD 2025 (Revisi).pdf
+
+-> Summarised version: https://www.kairaga.com/wp-content/uploads/2024/08/Panduan-Menulis-Aksara-Sunda.pdf
+   This one's the currently widely used rules.
+-> Unicode reference for Sundanese letters: https://www.unicode.org/Public/17.0.0/charts/PDF/U1B80.pdf
+They have some historic letters that are no longer widely used (though still used in niche contexts) by Sundanese speakers.
+
+Ini modul ajar buat ngajar di SMP.
+
+All Rights Reserved, but they are OK if us extract information from them and make derivations as long as the PDF is not distributed.
+
+I was wondering if we can study from the reference(s) and create class libraries, modules, etc., that can help
+explain how Aksara Sunda works. So to complement the converter, we have the explainer library.

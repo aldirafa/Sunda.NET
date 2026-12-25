@@ -1,0 +1,38 @@
+- Tata Bahasa Acuan Basa Sunda: https://repositori.kemendikdasmen.go.id/3691/
+  Old book from the now nonexist Departemen Pendidikan dan Kebudayaan (now split into three different ministries:
+  Kementerian Kebudayaan, Kementerian Pendidikan Dasar dan Menengah, and Kementerian Riset dan Pendidikan Tinggi)
+- UNDAK-USUK DAN DAMPAKNYA DALAM PERILAKU BERBAHASA SUNDA.pdf: https://repositori.kemendikdasmen.go.id/28159/
+  UNDAK-USUK DAN DAMPAKNYA DALAM PERILAKU BERBAHASA SUNDA.pdf
+- Tata Bahasa Sunda (1985) https://repositori.kemendikdasmen.go.id/2645/
+  Another reference about Sundanese Grammar
+  Tata Bahasa Sunda (1985).pdf
+
+All Rights Reserved, but they are OK if us extract information from them and make derivations as long as the PDF is not distributed.
+
+I was wondering if we can study from those three references and create class libraries, modules, etc., that can help
+explain Sundanese grammar and Undak-Usuk Basa (these two should be different classes), with examples taken from the
+Dictionary class(es). Like, I imagine the Grammar library would emit something like:
+
+Verb (v)
+A verb in Sundanese works similarly with English and Indonesian verbs. They are ... (blablabla)
+
+Sundanese verb examples:
+(randomly take some verbs from the Dictionary class(es) every time the function that returns Verb definition is called)
+
+Maybe support returning plain text and Markdown versions?
+
+As for Undak-Usuk Basa, a class that helps with definitions and explanations, and another class that works like a dictionary
+for Kasar <-> Loma <-> Lemes?
+
+Some ideas I thought:
+
+- Gramatika
+  Morfologi, afiksasi, susunan kalimat, dan reduplikasi.
+- Undak-usuk
+  Ragam tutur, hubungan pembicara dengan lawan bicara, dan rujukan orang yang dibicarakan.
+- Serapan
+  Bahasa asal, adaptasi bunyi, perubahan ejaan, dan status kebakuan.
+
+Some researches about serapan to Sundanese:
+- bdde82db0b15f0971a0b05c5025aae8b9b4f.pdf (mostly Indonesian -> Sundanese)
+- Kata_Serapan_Bahasa_Sunda_dari_Bahasa_In.pdf (English -> Sundanese)

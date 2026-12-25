@@ -1,0 +1,20 @@
+- this can facilitate people learning Aksara Sunda by dynamically creating Sundanese sentences
+  and asking them to write the Aksara Sunda transliteration, then checking them
+
+  Something like:
+
+  Function GenerateSundaneseSentence(...) As String
+  ' if we need transliterations, transliteration from the SundaConverter
+  Function GenerateSentenceTransliterationQuiz(sentence As String) as KeyValuePair(Of String, String)
+  ' Returns KVP of the original sentence and the transliteration answer
+  Function CheckTransliteration(original as String, transliterated as String) as Boolean
+  ' True if they match
+
+  that's a rough idea. If you have better implementation please do
+
+  - Transliteration questions (like short answers)
+  - Essay (long transliteration)
+  - Multiple choice
+  - Fact-check questions
+
+  Dynamically generating sentences: we need AI?
