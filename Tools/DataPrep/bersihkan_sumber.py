@@ -4,6 +4,7 @@ Pakai:  python bersihkan_sumber.py <folder Library/Dictionary>
 
 Butuh kedua kamus Balai Bahasa di folder Data sebagai pembanding ejaan é.
 Hanya butuh Python standar. Penjelasan field ada di Data/README.md.
+Setelah ini jalankan Tools/IsiAksara, karena aksara hasil konverter ikut terhapus.
 """
 import collections, csv, json, os, re, sys, unicodedata
 
@@ -301,6 +302,15 @@ def main(folder):
             if states == {'pasti'} and 'é' in new:
                 e['spellingCandidate'] = ''.join(n.upper() if o.isupper() else n for o, n in zip(e['headword'], new))
                 e['review'] = sorted({*e.get('review', []), 'é-beda-dengan-kamus-lain'})
+    for e in wkt:                                  # aksaranya akan diisi IsiAksara; e polosnya sudah pasti?
+        word = e.get('spelling', e['headword']).lower()
+        if 'aksara' in e or 'spellingCandidate' in e or not AMBIGUOUS_E.search(word): continue
+        if any(fold(r) == word for s in e['senses'] for r in s.get('refersTo', [])): continue
+        new, states = spelling.text(word)
+        ipa = ' '.join(e.get('ipa', []))
+        heard = 'ə' in ipa and not re.search('[eɛ]', ipa)
+        if not heard and (new != word or states & {'ragu', 'tak-ada'}):
+            e['review'] = sorted({*e.get('review', []), 'é-belum-dicek'})
     write(os.path.join(data, 'wiktionary-sunda-inggris.json'), wkt)
     nsx = nusax(os.path.join(folder, 'sundanese.csv'), spelling, manual, stats)
     write(os.path.join(data, 'nusax-indonesia-sunda.json'), nsx)

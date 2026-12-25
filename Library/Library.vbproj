@@ -1,8 +1,13 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <RootNamespace>SundaNET</RootNamespace>
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
+
+  <!-- The dictionaries stay separate files next to the assembly: their licences differ from the code's. -->
+  <ItemGroup>
+    <None Update="Dictionary\Data\*.json" Link="Data\Kamus\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 
 </Project>

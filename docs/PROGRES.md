@@ -13,7 +13,8 @@ Terakhir diperbarui: 25 Desember 2026
 - [x] Konfirmasi tebakan é ke penutur: semua kecuali 2 kata
 - [ ] Sisa 2 kata `ragu`: *nembo* dan *reres*
 - [x] *ngéwa* dan turunannya memakai é, dikonfirmasi penutur
-- [ ] Isi ulang ejaan aksara 830 entri Wiktionary memakai konverter
+- [x] Isi aksara 822 entri Wiktionary memakai konverter; 10 sengaja kosong
+- [ ] Pastikan e di 72 entri Wiktionary bertanda `é-belum-dicek`
 
 ## 2. Konverter aksara
 
@@ -21,9 +22,14 @@ Terakhir diperbarui: 25 Desember 2026
 - [x] Semua ejaan yang sah: `GetSpellings` dan `IsValidSpelling`
 - [x] Project tes: `Tests`, jalankan dengan `dotnet test Tests/Tests.vbproj`
 
-## 3–7
+## 3. API kamus
 
-- [ ] API kamus
+- [x] Baca keempat sumber: `SundaNET.Kamus.SundaDictionary`
+- [x] Sunda ↔ Indonesia: `SundaIndoDictionary`
+- [x] Sunda ↔ Inggris: `SundaEnglishDictionary`
+
+## 4–7
+
 - [ ] Cek dukungan aksara
 - [ ] Tata bahasa, undak-usuk, serapan
 - [ ] Latihan aksara
@@ -37,6 +43,8 @@ Terakhir diperbarui: 25 Desember 2026
 - [ ] File lisensi kode dan data
 
 ## Catatan
+
+**25 Des 2026, API kamus.** Setiap lema dan padanan di 15.635 entri dites bisa ditemukan lewat teksnya sendiri.
 
 **25 Des 2026, konverter.** Hasilnya dibandingkan dengan menjalankan kode TypeScript aslinya.
 
@@ -53,7 +61,7 @@ Terakhir diperbarui: 25 Desember 2026
 
 - Semua pasangan CSV dan semua teks arti Kaikki masih utuh setelah dirapikan. Yang dibuang hanya 2 pasangan dobel dan 1 makna kosong di *lawé*, beserta contoh kalimatnya.
 - é di NusaX dipulihkan dari kamus lain: 178 padanan dapat ejaan, 141 sisanya ditebak Claude. Tebakan itu sudah dicek penutur, tersisa 2 kata ragu. Diuji pada kata ber-é di Wiktionary, tebakannya cocok 117 dari 123.
-- Dari ejaan aksara Wiktionary, 842 dibuang karena tidak terbaca balik jadi lemanya.
+- Dari ejaan aksara Wiktionary, 842 dibuang karena tidak terbaca balik jadi lemanya. Gantinya dibuat `Tools/IsiAksara`.
 
 **25 Des 2026.** Dua kamus PDF selesai diekstrak.
 

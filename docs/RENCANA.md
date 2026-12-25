@@ -20,6 +20,7 @@ Status pengerjaan ada di [PROGRES.md](PROGRES.md).
 |---|---|
 | `Library` (namespace `SundaNET`) | `Aksara`, `Kamus`, `Gramatika`, `UndakUsuk`, `Serapan` |
 | `Tools/DataPrep` | Skrip pengolah data, tidak ikut dirilis |
+| `Tools/IsiAksara` | Pengisi aksara yang kosong di data Wiktionary, tidak ikut dirilis |
 | `Tests` | Tes MSTest |
 | Aplikasi | Belum dibuat |
 
@@ -31,6 +32,23 @@ Status pengerjaan ada di [PROGRES.md](PROGRES.md).
 - **Kalimat latihan:** templat kalimat dan contoh dari Kaikki, tanpa AI.
 - **Buku tata bahasa:** jadi rujukan, teksnya tidak disalin otomatis karena banyak salah OCR.
 - **PDF:** tidak pernah masuk repo.
+
+### API kamus
+
+```vb
+Dim kamus As New SundaIndoDictionary()
+For Each hasil In kamus.SearchIndonesian("tidur")
+    Console.WriteLine($"{String.Join(", ", hasil.Translations)} ({hasil.Source})")
+Next
+```
+
+- `SundaDictionary` memuat semua sumber atau sebagian. `SundaIndoDictionary` dan `SundaEnglishDictionary` adalah versi siap pakainya.
+- Memuat data butuh sekitar satu detik, jadi satu objek dipakai terus.
+- Kata Sunda boleh dicari tanpa é atau dengan aksara Sunda. Yang ejaannya persis muncul lebih dulu.
+- `MatchKind` menunjukkan seberapa cocok hasilnya: persis, beda é saja, bentuk lain, rujukan, atau hanya bagian dari teks.
+- Tiap entri muncul paling banyak satu kali. Hasil dari sumber berbeda tidak digabung.
+- File JSON disalin ke `Data/Kamus` di sebelah aplikasi, tidak ditanam di DLL, karena lisensinya berbeda dari kode.
+- Indonesia ↔ Inggris belum ada, karena tidak ada sumber yang langsung.
 
 ### Konverter: satu kata bisa punya lebih dari satu ejaan
 

@@ -43,7 +43,7 @@ Sumbernya tidak menulis é. `text` adalah ejaan asli, `spelling` ejaan yang suda
 
 ### Khusus Wiktionary
 
-- `aksara` hanya berisi ejaan yang terbaca balik jadi lemanya. Label sumbernya `cohag` disimpan sebagai `kasar`.
+- `aksara` dari Wiktionary hanya disimpan kalau terbaca balik jadi lemanya. Kalau ada `aksaraGenerated`, aksaranya hasil konverter. Aksara dibiarkan kosong kalau é di lemanya diduga hilang, misalnya *mega* (seharusnya *méga*). Label sumbernya `cohag` disimpan sebagai `kasar`.
 - `posDetail` adalah kelas kata asli kalau `pos` terlalu umum atau kosong.
 - `spelling` ada kalau lemanya memakai ejaan lama atau é-nya hanya terlihat di aksara. `spellingCandidate` adalah usulan dari kamus lain, belum dipastikan.
 - Arti dipisah di titik koma, dan di koma kalau semua bagiannya pendek. `group` adalah arti umum yang menaungi beberapa makna.
@@ -64,10 +64,11 @@ Sumbernya tidak menulis é. `text` adalah ejaan asli, `spelling` ejaan yang suda
 | `janggal-di-buku` | Lihat `reviewNote` |
 | `é-ditebak` | Ada `spellingGuessed` |
 | `é-beda-dengan-kamus-lain` | Lihat `spellingCandidate` |
-| `aksara-rusak` | Semua ejaan aksara di sumber tidak sah |
+| `aksara-rusak` | Semua ejaan aksara di sumber tidak sah, jadi diganti hasil konverter atau dikosongkan |
+| `é-belum-dicek` | Aksaranya hasil konverter, dan belum ada kamus lain atau lafal yang memastikan e di lemanya |
 | `aksara-tak-baku` | Memakai pamaéh padahal ada panyecek, panglayar, atau pangwisad |
 | `tanpa-arti` | Sumber tidak memberi arti |
 
 ## Membuat ulang
 
-`kamus-indonesia-sunda.json` dibuat oleh `Tools/DataPrep/kamus_indonesia_sunda.py` (Python dan Ghostscript). Menjalankannya lagi menimpa koreksi manual, jadi perbaikan sebaiknya lewat skrip. Dua file NusaX dan Wiktionary dibuat oleh `bersihkan_sumber.py`, yang memakai dua kamus Balai Bahasa sebagai pembanding é. Kamus Ukuran disalin manual, jadi koreksinya langsung di JSON.
+`kamus-indonesia-sunda.json` dibuat oleh `Tools/DataPrep/kamus_indonesia_sunda.py` (Python dan Ghostscript). Menjalankannya lagi menimpa koreksi manual, jadi perbaikan sebaiknya lewat skrip. Dua file NusaX dan Wiktionary dibuat oleh `bersihkan_sumber.py`, yang memakai dua kamus Balai Bahasa sebagai pembanding é. Setelah `bersihkan_sumber.py`, selalu jalankan `dotnet run --project Tools/IsiAksara -- Library/Dictionary/Data/wiktionary-sunda-inggris.json` untuk mengisi lagi aksara hasil konverter. Kamus Ukuran disalin manual, jadi koreksinya langsung di JSON.
