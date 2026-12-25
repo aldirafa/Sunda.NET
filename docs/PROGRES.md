@@ -34,7 +34,7 @@ Terakhir diperbarui: 25 Desember 2026
 - [x] macOS (Core Text) dan Linux (fontconfig) ditulis
 - [x] Jalankan `Tools/CekDukungan` di Mac
 - [ ] Jalankan tesnya di Mac
-- [ ] Coba di Linux
+- [x] Coba di Linux (Ubuntu, lewat CI)
 
 ## 5–7
 
@@ -62,11 +62,16 @@ Terakhir diperbarui: 25 Desember 2026
 - [x] Dokumentasi XML untuk semua yang publik, dijaga tes
 - [x] README (Indonesia dan Inggris), wiki, CONTRIBUTING, dan formulir laporan
 - [x] Workflow CI, sinkron wiki, dan rilis ditulis
-- [ ] CI hijau di Windows, macOS, dan Linux
+- [x] CI hijau di Windows dan Linux
+- [ ] CI hijau di macOS
 - [x] Trusted Publishing di nuget.org ([RILIS.md](RILIS.md))
-- [ ] Rilis 0.1.0
+- [x] Rilis 0.1.0
 
 ## Catatan
+
+**25 Des 2026, rilis 0.1.0 tanpa CI macOS.** Runner macOS GitHub tidak kunjung mengambil antrean, jadi 0.1.0 dirilis setelah CI Windows dan Linux hijau. Tes di macOS belum pernah jalan; yang sudah dicoba di Mac baru `Tools/CekDukungan`.
+
+**25 Des 2026, Linux.** Di runner Ubuntu dengan `fonts-noto-core` hasilnya `Supported`: fontconfig memakai Noto Sans Sundanese.
 
 **25 Des 2026, macOS.** Di Mac pemilik project (macOS 27.3, Arm64) hasilnya `Supported`: Core Text memakai Noto Sans Sundanese untuk font sistem.
 
