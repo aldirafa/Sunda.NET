@@ -32,12 +32,12 @@ Namespace Aksara
             ("ayeuna", "sekarang", "keur ", "sedang ")}
 
         ''' <summary>Makes every sentence.</summary>
-        Public Iterator Function GetAll() As IEnumerable(Of PracticeText)
+        Public Iterator Function GetAll() As IEnumerable(Of TeachingText)
             For Each time In Times
                 For Each subject In Subjects
                     For Each activity In Activities
                         For Each place In activity.Places
-                            Yield New PracticeText(
+                            Yield New TeachingText(
                                 Finish($"{time.Sunda} {subject.Sunda} {time.Aspect}{activity.Sunda} {place.Sunda}"),
                                 Finish($"{time.Indonesian} {subject.Indonesian} {time.IndonesianAspect}{activity.Indonesian} {place.Indonesian}"),
                                 DictionaryLanguage.Indonesian, Nothing)

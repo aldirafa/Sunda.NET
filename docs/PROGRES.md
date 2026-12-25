@@ -40,7 +40,9 @@ Terakhir diperbarui: 25 Desember 2026
 
 - [x] Tabel undak-usuk, 92 arti
 - [x] Tabel undak-usuk dicek penutur
-- [ ] Penjelasan undak-usuk, tata bahasa, dan serapan
+- [x] Penjelasan undak-usuk (4 topik) dan tata bahasa (12 topik), Indonesia dan Inggris
+- [x] Contoh Sunda di penjelasan dicek penutur
+- [ ] Penjelasan serapan
 - [x] Latihan aksara
 - [x] Kalimat latihan dari templat dicek penutur
 - [ ] Aplikasi

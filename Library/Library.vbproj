@@ -13,6 +13,10 @@
 
   <ItemGroup>
     <EmbeddedResource Include="UndakUsuk\undak-usuk.csv" LogicalName="undak-usuk.csv" />
+    <EmbeddedResource Include="Grammar\Explanations\id\*.md" LogicalName="Grammar.id.%(Filename)" />
+    <EmbeddedResource Include="Grammar\Explanations\en\*.md" LogicalName="Grammar.en.%(Filename)" />
+    <EmbeddedResource Include="UndakUsuk\Explanations\id\*.md" LogicalName="UndakUsuk.id.%(Filename)" />
+    <EmbeddedResource Include="UndakUsuk\Explanations\en\*.md" LogicalName="UndakUsuk.en.%(Filename)" />
   </ItemGroup>
 
   <!-- The dictionaries stay separate files next to the assembly: their licences differ from the code's. -->

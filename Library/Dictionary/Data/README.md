@@ -29,7 +29,7 @@ Dua kamus Balai Bahasa tidak untuk dijual; NusaX dan Wiktionary berlisensi CC BY
 ### Khusus Kamus Ukuran
 
 - `pronunciation` adalah lafal seperti tercetak: `ê` = e pepet, `ĕ` = eu.
-- `spelling` adalah ejaan dengan é, dibutuhkan konverter aksara. Kalau ada `spellingInferred`, buku tidak mencantumkan lafalnya dan é hanya ditebak dari kebiasaan buku itu.
+- `spelling` adalah ejaan dengan é, dibutuhkan konverter aksara. Kalau ada `spellingInferred`, buku tidak mencantumkan lafalnya dan é hanya ditebak dari kebiasaan buku itu. *Rébu* mengikuti penutur, walaupun lafal di bukunya *rêbu*.
 - `reviewNote` menjelaskan isi yang janggal di bukunya sendiri. Datanya tidak diubah.
 - Dua entri yang tercetak dobel persis (*pancawarna*, *tiluan*) disimpan satu kali.
 

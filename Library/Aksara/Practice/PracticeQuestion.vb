@@ -24,7 +24,7 @@ Namespace Aksara
 
         Private Shared ReadOnly Converter As New SundaConverter()
 
-        Friend Sub New(kind As QuestionKind, text As PracticeText, aksara As String, choices As IReadOnlyList(Of String))
+        Friend Sub New(kind As QuestionKind, text As TeachingText, aksara As String, choices As IReadOnlyList(Of String))
             Me.Kind = kind
             Latin = text.Latin
             Me.Aksara = aksara
@@ -158,23 +158,6 @@ Namespace Aksara
 
         ''' <summary>The words of <see cref="PracticeQuestion.Prompt"/> that were answered wrongly or skipped.</summary>
         Public ReadOnly Property MissedWords As IReadOnlyList(Of String)
-
-    End Class
-
-    ''' <summary>A text to practise with.</summary>
-    Friend NotInheritable Class PracticeText
-
-        Public Sub New(latin As String, meaning As String, meaningLanguage As DictionaryLanguage, source As DictionarySource)
-            Me.Latin = latin
-            Me.Meaning = meaning
-            Me.MeaningLanguage = meaningLanguage
-            Me.Source = source
-        End Sub
-
-        Public ReadOnly Property Latin As String
-        Public ReadOnly Property Meaning As String
-        Public ReadOnly Property MeaningLanguage As DictionaryLanguage
-        Public ReadOnly Property Source As DictionarySource
 
     End Class
 

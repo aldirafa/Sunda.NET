@@ -16,19 +16,8 @@ Namespace Aksara
 
         Private Const ChoiceCount As Integer = 4
 
-        Private Shared ReadOnly WordPattern As New Regex("^[a-zé]{2,}$", RegexOptions.IgnoreCase Or RegexOptions.CultureInvariant)
         Private Shared ReadOnly SentencePattern As New Regex("^(?!.*(?-i:[A-Z]{2}))[a-zé ,.?!-]{8,80}$", RegexOptions.IgnoreCase Or RegexOptions.CultureInvariant)
         Private Shared ReadOnly LetterPattern As New Regex("ng|ny|eu|[a-zé]", RegexOptions.IgnoreCase Or RegexOptions.CultureInvariant)
-        Private Shared ReadOnly PartPattern As New Regex("[a-zé]+", RegexOptions.IgnoreCase Or RegexOptions.CultureInvariant)
-
-        Private Shared ReadOnly CrudeLabels As New HashSet(Of String) From {
-            "vulgar", "derogatory", "offensive", "taboo", "slur", "pejorative"}
-
-        ''' <summary>Crude or sexual words that the dictionaries do not label as such.</summary>
-        Private Shared ReadOnly CrudeWords As String() = {
-            "anus", "bool", "cabul", "gadabah", "goblog", "heunceut", "jahanam", "jima", "jorang", "kanjut", "kéhéd", "kérod",
-            "kontol", "maranan", "mémék", "merkosa", "momok", "ngagadabah", "ngaloco", "ngising", "onani", "penis", "podol",
-            "sanggama", "sapatemon", "sundel", "tai", "titit", "tumbung", "ublag", "ungkluk", "vagina"}
 
         ''' <summary>Letters that learners mix up, used to make wrong choices.</summary>
         Private Shared ReadOnly SimilarLetters As New Dictionary(Of String, String()) From {
@@ -39,9 +28,9 @@ Namespace Aksara
 
         Private ReadOnly converter As New SundaConverter()
         Private ReadOnly random As Random
-        Private ReadOnly wordTexts As IReadOnlyList(Of PracticeText)
-        Private ReadOnly sentenceTexts As IReadOnlyList(Of PracticeText)
-        Private ReadOnly templateTexts As IReadOnlyList(Of PracticeText)
+        Private ReadOnly wordTexts As IReadOnlyList(Of TeachingText)
+        Private ReadOnly sentenceTexts As IReadOnlyList(Of TeachingText)
+        Private ReadOnly templateTexts As IReadOnlyList(Of TeachingText)
 
         ''' <param name="dictionary">Where words come from; by default every dictionary that comes with the library.</param>
         ''' <param name="random">Pass a seeded one to get the same questions again.</param>
@@ -49,21 +38,12 @@ Namespace Aksara
             dictionary = If(dictionary, New SundaDictionary())
             Me.random = If(random, New Random())
 
-            Dim pairs = dictionary.Entries.SelectMany(AddressOf GetPairs).ToList()
-            Dim known = pairs.SelectMany(Function(p) SplitParts(p.Text.Latin)).ToHashSet()
-            Dim crude = pairs.Where(Function(p) p.IsCrude).SelectMany(Function(p) SplitParts(p.Text.Latin)).
-                Concat(CrudeWords).ToHashSet()
-            Dim isUsable = Function(text As PracticeText)
-                               Return SplitParts(text.Latin).All(
-                                   Function(part) Not crude.Contains(part) AndAlso HasCertainE(part, known))
-                           End Function
-
-            wordTexts = pairs.Where(Function(p) p.IsReliable).Select(Function(p) p.Text).
-                Where(Function(t) WordPattern.IsMatch(t.Latin) AndAlso isUsable(t) AndAlso
-                          converter.ToLatin(converter.ToSunda(t.Latin)) = t.Latin.ToLowerInvariant()).
+            Dim texts As New TeachingTexts(dictionary)
+            wordTexts = texts.Words.
+                Where(Function(t) converter.ToLatin(converter.ToSunda(t.Latin)) = t.Latin.ToLowerInvariant()).
                 DistinctBy(Function(t) t.Latin.ToLowerInvariant()).ToList().AsReadOnly()
-            sentenceTexts = dictionary.Entries.SelectMany(AddressOf GetExamples).
-                Where(Function(t) SentencePattern.IsMatch(t.Latin) AndAlso t.Latin.Trim().Contains(" "c) AndAlso isUsable(t)).
+            sentenceTexts = texts.Examples.
+                Where(Function(t) SentencePattern.IsMatch(t.Latin) AndAlso t.Latin.Trim().Contains(" "c)).
                 DistinctBy(Function(t) t.Latin).ToList().AsReadOnly()
             templateTexts = SentenceTemplates.GetAll().ToList().AsReadOnly()
         End Sub
@@ -105,13 +85,13 @@ Namespace Aksara
         ''' <exception cref="ArgumentException">The text is empty, or too short to make wrong choices from.</exception>
         Public Function CreateQuestion(kind As QuestionKind, latin As String) As PracticeQuestion
             ArgumentException.ThrowIfNullOrWhiteSpace(latin)
-            Dim question = TryCreate(kind, New PracticeText(latin, Nothing, DictionaryLanguage.Indonesian, Nothing))
+            Dim question = TryCreate(kind, New TeachingText(latin, Nothing, DictionaryLanguage.Indonesian, Nothing))
             If question Is Nothing Then Throw New ArgumentException("The text is too short to make wrong choices from.", NameOf(latin))
             Return question
         End Function
 
         ''' <summary>Returns Nothing when the text is too short to make wrong choices from.</summary>
-        Private Function TryCreate(kind As QuestionKind, text As PracticeText) As PracticeQuestion
+        Private Function TryCreate(kind As QuestionKind, text As TeachingText) As PracticeQuestion
             Dim aksara = converter.ToSunda(text.Latin)
             If kind = QuestionKind.WriteAksara OrElse kind = QuestionKind.WriteLatin Then Return New PracticeQuestion(kind, text, aksara, {})
 
@@ -149,61 +129,8 @@ Namespace Aksara
                 DistinctBy(AddressOf converter.ToSunda).Take(ChoiceCount - 1).ToList()
         End Function
 
-        Private Function Pick(texts As IReadOnlyList(Of PracticeText)) As PracticeText
+        Private Function Pick(texts As IReadOnlyList(Of TeachingText)) As TeachingText
             Return texts(random.Next(texts.Count))
-        End Function
-
-        ''' <summary>Every Sundanese text of an entry with its meaning.</summary>
-        Private Shared Iterator Function GetPairs(entry As DictionaryEntry) As IEnumerable(Of (Text As PracticeText, IsReliable As Boolean, IsCrude As Boolean))
-            If entry.Senses.Any(Function(s) s.RefersTo.Count > 0) Then Return
-            ' "é-…" flags doubt the e of the headword; the others doubt the entry itself.
-            Dim isReliable = entry.SpellingCandidate Is Nothing AndAlso Not entry.SpellingInferred AndAlso
-                entry.Review.All(Function(r) r = "aksara-rusak" OrElse r = "aksara-tak-baku" OrElse r = "tanpa-kelas-kata")
-
-            For Each sense In entry.Senses
-                Dim isCrude = sense.Register = "kasar" OrElse sense.Labels.Any(AddressOf CrudeLabels.Contains)
-                If entry.Source.HeadwordLanguage = DictionaryLanguage.Sundanese Then
-                    Dim meaning = String.Join(", ", sense.Terms.Take(3).Select(Function(t) t.DisplayText))
-                    Yield (New PracticeText(entry.DisplayText, If(meaning = "", Nothing, meaning), entry.Source.TermLanguage, entry.Source),
-                           isReliable, isCrude)
-                Else
-                    For Each term In sense.Terms
-                        Yield (New PracticeText(term.DisplayText, entry.DisplayText, entry.Source.HeadwordLanguage, entry.Source),
-                               isReliable AndAlso Not term.SpellingInferred AndAlso Not term.SpellingGuessed,
-                               isCrude OrElse term.Register = "kasar")
-                    Next
-                End If
-            Next
-        End Function
-
-        Private Shared Function GetExamples(entry As DictionaryEntry) As IEnumerable(Of PracticeText)
-            If entry.Source.HeadwordLanguage <> DictionaryLanguage.Sundanese Then Return {}
-            Return entry.Senses.SelectMany(Function(s) s.Examples).Where(Function(x) x.Text IsNot Nothing).
-                Select(Function(x) New PracticeText(x.Text, x.Translation, entry.Source.TermLanguage, entry.Source))
-        End Function
-
-        Private Shared Function SplitParts(text As String) As IEnumerable(Of String)
-            Return PartPattern.Matches(text).Select(Function(m) m.Value.ToLowerInvariant())
-        End Function
-
-        ''' <summary>
-        ''' A plain e is certain when the dictionaries have the word like that and never with é in the same places.
-        ''' </summary>
-        Private Shared Function HasCertainE(word As String, known As HashSet(Of String)) As Boolean
-            Dim places = Enumerable.Range(0, word.Length).Where(
-                Function(i) word(i) = "e"c AndAlso (i + 1 = word.Length OrElse word(i + 1) <> "u"c)).ToArray()
-            If places.Length = 0 Then Return True
-            If places.Length > 4 OrElse Not known.Contains(word) Then Return False
-
-            ' Every combination of e and é in those places.
-            For combination = 1 To (1 << places.Length) - 1
-                Dim accented = word.ToCharArray()
-                For i = 0 To places.Length - 1
-                    If (combination And (1 << i)) <> 0 Then accented(places(i)) = "é"c
-                Next
-                If known.Contains(New String(accented)) Then Return False
-            Next
-            Return True
         End Function
 
     End Class
